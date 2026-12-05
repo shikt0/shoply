@@ -1,0 +1,32 @@
+{
+  "name": "shoply",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "test": "npm run test -w server",
+    "seed": "npm run seed -w server",
+    "demo": "node scripts/demo.js",
+    "test:e2e": "node scripts/test-browser.js",
+    "format": "prettier --write client/src server/src server/test tests scripts *.json *.js *.yaml",
+    "format:check": "prettier --check client/src server/src server/test tests scripts *.json *.js *.yaml",
+    "validate:deployment": "node scripts/validate-deployment.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.2",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

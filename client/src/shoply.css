@@ -1,0 +1,1379 @@
+/* Shoply — a restrained editorial system, shared by the entire store. */
+:root {
+  --ink: #292d28;
+  --muted: #777a70;
+  --paper: #faf9f6;
+  --line: #dedfd6;
+  --olive: #424b3d;
+  color: var(--ink);
+  background: var(--paper);
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+}
+#root {
+  width: 100%;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+h1,
+h2,
+h3 {
+  color: var(--ink);
+}
+.shoply-announcement {
+  min-height: 31px;
+  padding: 6px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #353b31;
+  color: #f1f0e9;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+.shoply-announcement a {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.shoply-header {
+  height: 94px;
+  padding: 0 5%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  gap: 30px;
+}
+.shoply-wordmark {
+  font-family: 'Manrope', sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -2.7px;
+  display: inline-flex;
+  align-items: flex-start;
+  color: var(--ink);
+  line-height: 1;
+}
+.shoply-wordmark span {
+  font:
+    10px 'DM Sans',
+    sans-serif;
+  letter-spacing: 0;
+  margin: 4px 0 0 5px;
+}
+.shoply-header .nav {
+  font-size: 12px;
+  gap: 32px;
+}
+.shoply-header .nav a {
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  color: #51554b;
+}
+.shoply-header .nav a.active {
+  border-bottom-color: var(--olive);
+  color: var(--ink);
+}
+.shoply-header .header-actions {
+  gap: 16px;
+}
+.icon-button {
+  min-width: 38px;
+  min-height: 40px;
+  border-radius: 0;
+}
+.icon-button:hover {
+  background: #edeee7;
+}
+.shoply-cart {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+  font-size: 11px;
+}
+.shoply-cart span {
+  border: 1px solid #d1d5c8;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.shoply-header .menu-button {
+  display: none;
+}
+.search-bar {
+  background: #f2f2eb;
+  border-color: var(--line);
+}
+.shoply-home {
+  max-width: 1600px;
+  margin: auto;
+  padding: 28px 4% 0;
+}
+.editorial-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 630px;
+  background: #eeeee5;
+}
+.editorial-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 62px 9%;
+}
+.overline {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.editorial-hero-copy .overline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+.overline > span {
+  width: 5px;
+  height: 5px;
+  background: #7e876d;
+  border-radius: 50%;
+}
+.editorial-hero h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(58px, 6.6vw, 100px);
+  font-weight: 400;
+  letter-spacing: -5px;
+  line-height: 1.04;
+  margin: 35px 0 27px;
+}
+.editorial-hero h1 em {
+  color: #666f59;
+  font-weight: 400;
+}
+.hero-description {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #74776b;
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 23px;
+  align-items: center;
+  margin-top: 30px;
+}
+.btn {
+  background: #353e31;
+  color: #fff;
+  border: 1px solid #353e31;
+  border-radius: 0;
+  padding: 15px 22px;
+  font-size: 11px;
+  font-weight: 500;
+  gap: 22px;
+  box-shadow: none;
+}
+.btn:hover {
+  background: #20271d;
+  border-color: #20271d;
+}
+.btn.small {
+  padding: 11px 18px;
+  font-size: 11px;
+}
+.btn.outline,
+.btn.bordered {
+  background: transparent;
+  color: var(--ink);
+  border-color: #b9bfb0;
+}
+.btn.outline:hover,
+.btn.bordered:hover {
+  background: #edeee7;
+}
+.editorial-link {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid #b6bcad;
+  font-size: 11px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.editorial-link:hover {
+  border-color: var(--ink);
+  color: #677454;
+}
+.hero-footnote {
+  margin-top: 55px;
+  padding-left: 15px;
+  border-left: 1px solid #aeb5a1;
+}
+.hero-footnote span {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+.hero-footnote p {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  color: #747a69;
+  font-style: italic;
+  margin-top: 4px;
+}
+.editorial-hero-photo {
+  position: relative;
+  background: linear-gradient(135deg, #e5dfd3, #d3cab9);
+  overflow: hidden;
+  isolation: isolate;
+}
+.editorial-hero-photo > img {
+  position: absolute;
+  width: 100%;
+  height: 96%;
+  left: 0;
+  bottom: 0;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.hero-monogram {
+  position: absolute;
+  font:
+    italic 580px/0.9 Georgia,
+    serif;
+  left: -60px;
+  top: 90px;
+  color: #f5f0e838;
+  z-index: -1;
+}
+.photo-edition {
+  position: absolute;
+  top: 28px;
+  left: 30px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  z-index: 2;
+  color: #66675a;
+}
+.hero-caption {
+  position: absolute;
+  bottom: 29px;
+  left: 29px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 240px;
+  padding: 17px 20px;
+  background: #faf9f2f0;
+  backdrop-filter: blur(10px);
+  font-family: Georgia, serif;
+  font-size: 18px;
+  z-index: 2;
+}
+.hero-caption small {
+  display: block;
+  font:
+    8px 'DM Sans',
+    sans-serif;
+  letter-spacing: 1.5px;
+  color: #7e8273;
+  margin-bottom: 8px;
+}
+.photo-index {
+  position: absolute;
+  bottom: 35px;
+  right: 30px;
+  font-size: 10px;
+  color: #f8f5ec;
+  letter-spacing: 2px;
+}
+.service-line {
+  display: flex;
+  justify-content: space-around;
+  gap: 24px;
+  padding: 27px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  color: #686f5e;
+}
+.service-line > * {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.collection-edit,
+.shoply-arrivals {
+  padding: 83px 1.6% 0;
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+.section-heading .overline {
+  color: #7d826e;
+  margin-bottom: 13px;
+  font-size: 9px;
+}
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  line-height: 1.15;
+  letter-spacing: -1.6px;
+  font-weight: 400;
+}
+.section-heading h2 em {
+  font-weight: 400;
+  color: #737b62;
+}
+.collection-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.collection-tile-image {
+  aspect-ratio: 1.06;
+  background: #e5ded2;
+  position: relative;
+  overflow: hidden;
+}
+.tile-02 .collection-tile-image {
+  background: #dce1df;
+}
+.tile-03 .collection-tile-image {
+  background: #e7ddd8;
+}
+.collection-tile-image > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding-top: 20px;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform 0.35s;
+}
+.collection-tile:hover img {
+  transform: scale(1.035);
+}
+.collection-tile-image > span:first-child {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  top: 21px;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #74776a;
+}
+.collection-arrow {
+  position: absolute;
+  z-index: 1;
+  bottom: 20px;
+  right: 20px;
+  border: 1px solid #ffffffb0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #faf9f0b5;
+  backdrop-filter: blur(8px);
+  border-radius: 50%;
+}
+.collection-tile-copy {
+  padding-top: 19px;
+}
+.collection-tile-copy h3 {
+  font:
+    25px Georgia,
+    serif;
+  letter-spacing: -0.5px;
+}
+.collection-tile-copy p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.shoply-arrivals {
+  padding-top: 90px;
+  padding-bottom: 85px;
+}
+.shoply-categories {
+  display: flex;
+  gap: 27px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 30px;
+}
+.shoply-categories button {
+  font-size: 11px;
+  padding: 0 0 14px;
+  color: #7c8075;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+  min-height: 38px;
+}
+.shoply-categories button.selected {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.shoply-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 35px 22px;
+}
+.fashion-card {
+  position: relative;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.fashion-visual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 0.76;
+  background: #efeee9;
+}
+.fashion-card:nth-child(4n + 2) .fashion-visual {
+  background: #f0e9e4;
+}
+.fashion-card:nth-child(4n + 3) .fashion-visual {
+  background: #e9e9e1;
+}
+.fashion-card:nth-child(4n + 4) .fashion-visual {
+  background: #e9e6e2;
+}
+.fashion-image-link {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.fashion-image-link img {
+  width: 100%;
+  height: 100%;
+  padding: 20px 8px 0;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform 0.35s;
+}
+.fashion-card:hover img {
+  transform: scale(1.035);
+}
+.fashion-heart {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #faf9f3bf;
+  color: #4a5043;
+  z-index: 2;
+}
+.fashion-heart.saved {
+  color: #823d43;
+}
+.fashion-sale {
+  position: absolute;
+  top: 22px;
+  left: 14px;
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  z-index: 1;
+  color: #5e6456;
+}
+.fashion-add {
+  position: absolute;
+  z-index: 2;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  min-height: 36px;
+  background: #fafaf4ed;
+  color: #353e31;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 10px;
+  backdrop-filter: blur(8px);
+  border: 1px solid #ffffff70;
+}
+.fashion-add:hover {
+  background: #353e31;
+  color: white;
+}
+.fashion-card-info {
+  padding: 16px 0 0;
+}
+.fashion-category {
+  font-size: 9px;
+  color: #8b8d82;
+  display: block;
+  margin-bottom: 6px;
+}
+.fashion-product-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.fashion-card-info p {
+  font-size: 11px;
+  margin-top: 7px;
+  color: #4a5143;
+}
+.fashion-card-info del {
+  margin-left: 7px;
+  color: #989b90;
+  font-size: 10px;
+}
+.fashion-rating {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 9px;
+  color: #818874;
+  margin-top: 7px;
+}
+.shoply-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 1.6% 85px;
+  background: #eceee5;
+}
+.story-photo {
+  background: #d8cfbe;
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+}
+.story-photo > .overline {
+  position: absolute;
+  top: 28px;
+  left: 30px;
+  font-size: 8px;
+  z-index: 1;
+  color: #665f50;
+}
+.story-photo img {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  padding-top: 35px;
+}
+.story-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 55px 12%;
+}
+.story-copy > .overline {
+  font-size: 9px;
+  color: #747b64;
+}
+.story-copy h2 {
+  font-family: Georgia, serif;
+  font-size: 44px;
+  line-height: 1.2;
+  letter-spacing: -1.6px;
+  margin: 25px 0;
+}
+.story-copy h2 em {
+  color: #737b62;
+  font-weight: 400;
+}
+.story-copy > p:not(.overline) {
+  font-size: 12px;
+  color: #74786d;
+  line-height: 1.9;
+}
+.story-copy .editorial-link {
+  margin-top: 24px;
+}
+.story-signature {
+  font:
+    italic 20px Georgia,
+    serif;
+  color: #8b917c;
+  margin-top: 45px;
+}
+.shoply-footer {
+  background: #edeee7;
+  border-top: 1px solid var(--line);
+  color: #4d5544;
+}
+.shoply-footer-top {
+  max-width: 1440px;
+  margin: auto;
+  padding: 65px 5% 55px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
+  gap: 50px;
+}
+.shoply-footer h4 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin: 0 0 24px;
+  font-weight: 500;
+}
+.shoply-footer-top > div > a:not(.shoply-wordmark) {
+  display: flex;
+  font-size: 11px;
+  margin-top: 14px;
+  color: #747a69;
+}
+.footer-intro p {
+  font:
+    29px/1.25 Georgia,
+    serif;
+  margin: 28px 0 15px;
+  color: #555f48;
+  letter-spacing: -0.6px;
+}
+.footer-intro > span {
+  font-size: 10px;
+  color: #858a7a;
+}
+.footer-philosophy > p {
+  font-size: 11px;
+  color: #747a69;
+  line-height: 1.9;
+}
+.footer-philosophy .editorial-link {
+  width: fit-content;
+}
+.shoply-footer-bottom {
+  border-top: 1px solid #d8dccc;
+  padding: 22px 5%;
+  display: flex;
+  gap: 25px;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #858b78;
+}
+/* Shared commerce and account surfaces. */
+.page {
+  max-width: 1440px;
+  margin: auto;
+  padding: 55px 5% 75px;
+  background: var(--paper);
+}
+.page-title,
+.auth-panel h1,
+.detail-copy h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: -1.8px;
+  color: var(--ink);
+}
+.eyebrow {
+  color: #7e856e;
+  letter-spacing: 1.6px;
+}
+.muted,
+.result-count {
+  color: #808576;
+}
+input,
+select,
+textarea {
+  border: 1px solid #d9ddd0;
+  border-radius: 0;
+  background: #fffefa;
+  color: var(--ink);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 1px solid #697558;
+  outline-offset: 1px;
+}
+:focus-visible {
+  outline-color: #697558;
+}
+.text-link {
+  color: #566646;
+  border-color: #aab59d;
+}
+.shop-toolbar,
+.filters,
+.cart-heading,
+.cart-item,
+.totals .total,
+.tracking,
+.order-top,
+.account-tabs,
+.footer-main,
+.footer-bottom {
+  border-color: var(--line);
+}
+.shop-toolbar {
+  border-top: 0;
+}
+.product-grid {
+  gap: 30px 22px;
+}
+.summary,
+.order-card,
+.stat,
+.table-wrap,
+.payment-option,
+.bordered,
+.category-manage-card,
+.promo-card {
+  border: 1px solid var(--line);
+  background: #f3f3ed;
+  border-radius: 2px;
+  box-shadow: none;
+}
+.summary {
+  background: #edeee5;
+}
+.summary h2,
+.empty h2,
+.subheading,
+.auth-art h1 {
+  font-family: Georgia, serif;
+  letter-spacing: -0.8px;
+}
+.detail-image {
+  background: #eceae2;
+  border-radius: 0;
+}
+.detail-image > img {
+  object-fit: contain;
+  max-height: 700px;
+}
+.cart-item img,
+.order-products img {
+  background: #eae9e0;
+  object-fit: contain;
+  border-radius: 0;
+}
+.pagination button {
+  border-radius: 0;
+  border-color: var(--line);
+}
+.pagination button.active,
+.account-tabs button.active {
+  background: #3a4432;
+  color: white;
+}
+.auth-art {
+  background: #e3dfd1;
+  background-image: linear-gradient(90deg, #d8d4c0eb, #d8d4c000), url('/assets/cream-knit.png');
+  background-position:
+    center,
+    right bottom;
+  background-size: cover, contain;
+  background-repeat: no-repeat;
+  color: #3e4734;
+}
+.auth-art h1,
+.auth-art .eyebrow,
+.auth-art p {
+  color: #3e4734;
+}
+.auth-panel {
+  background: var(--paper);
+}
+.admin-sidebar {
+  background: #edeee5;
+  border-color: var(--line);
+}
+.admin-sidebar nav button {
+  border-radius: 0;
+}
+.admin-sidebar nav button.active {
+  background: #3a4432;
+}
+.admin-content {
+  background: var(--paper);
+}
+.stat strong {
+  color: #3a4432;
+}
+th {
+  background: #e9ecdf;
+  color: #69765a;
+}
+td {
+  border-color: var(--line);
+}
+.modal {
+  border-radius: 3px;
+  background: var(--paper);
+}
+.collection-page .category-card {
+  background: #e8e5da;
+  border-radius: 0;
+}
+.collection-page .category-card img {
+  object-fit: contain;
+}
+.benefits {
+  background: #eeefe7;
+  color: #566149;
+  border-color: var(--line);
+}
+.benefits > div {
+  border-color: var(--line);
+}
+@media (min-width: 1600px) {
+  .shoply-header,
+  .shoply-announcement {
+    padding-left: max(5%, calc((100% - 1440px) / 2));
+    padding-right: max(5%, calc((100% - 1440px) / 2));
+  }
+}
+@media (max-width: 1100px) {
+  .shoply-header .header-actions {
+    gap: 8px;
+  }
+  .shoply-header .nav {
+    gap: 23px;
+  }
+  .editorial-hero {
+    min-height: 550px;
+  }
+  .editorial-hero-copy {
+    padding: 40px 8%;
+  }
+  .editorial-hero h1 {
+    font-size: 70px;
+    letter-spacing: -3px;
+  }
+  .hero-links {
+    gap: 16px;
+  }
+  .hero-footnote {
+    margin-top: 35px;
+  }
+  .hero-description {
+    font-size: 12px;
+  }
+  .section-heading h2 {
+    font-size: 36px;
+  }
+  .story-copy h2 {
+    font-size: 36px;
+  }
+  .story-copy {
+    padding: 38px 10%;
+  }
+  .shoply-footer-top {
+    gap: 30px;
+  }
+}
+@media (max-width: 800px) {
+  .shoply-announcement {
+    justify-content: center;
+    font-size: 9px;
+  }
+  .shoply-announcement > span {
+    display: none;
+  }
+  .shoply-header {
+    height: 76px;
+    padding: 0 4%;
+  }
+  .shoply-wordmark {
+    font-size: 34px;
+  }
+  .shoply-header .nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 76px;
+    padding: 24px 5%;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    border-top: 0;
+    box-shadow: 0 12px 20px #303b2510;
+  }
+  .shoply-header .nav.open {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+  .shoply-header .menu-button {
+    display: flex;
+  }
+  .shoply-header .header-actions {
+    gap: 4px;
+  }
+  .editorial-hero {
+    min-height: 500px;
+  }
+  .editorial-hero h1 {
+    font-size: 55px;
+    letter-spacing: -2.8px;
+    margin-top: 27px;
+  }
+  .editorial-hero-copy .overline {
+    font-size: 7px;
+    letter-spacing: 0.9px;
+  }
+  .editorial-hero-copy {
+    padding: 35px 8%;
+  }
+  .hero-description {
+    font-size: 11px;
+  }
+  .hero-description br {
+    display: none;
+  }
+  .hero-links {
+    margin-top: 22px;
+  }
+  .hero-links .btn {
+    padding: 14px 15px;
+    font-size: 10px;
+    gap: 10px;
+  }
+  .hero-footnote {
+    margin-top: 25px;
+  }
+  .hero-caption {
+    width: 200px;
+    left: 18px;
+    bottom: 20px;
+    font-size: 16px;
+  }
+  .photo-index {
+    display: none;
+  }
+  .photo-edition {
+    left: 18px;
+    font-size: 7px;
+  }
+  .service-line {
+    font-size: 9px;
+    gap: 15px;
+    padding: 23px 0;
+  }
+  .service-line > * {
+    gap: 7px;
+  }
+  .service-line > *:last-child {
+    display: none;
+  }
+  .collection-edit,
+  .shoply-arrivals {
+    padding-top: 60px;
+  }
+  .section-heading h2 {
+    font-size: 32px;
+  }
+  .section-heading .editorial-link {
+    font-size: 9px;
+    gap: 8px;
+  }
+  .collection-edit-grid {
+    gap: 15px;
+  }
+  .collection-tile-copy h3 {
+    font-size: 19px;
+  }
+  .collection-tile-copy p {
+    font-size: 10px;
+  }
+  .collection-tile-image {
+    aspect-ratio: 0.85;
+  }
+  .collection-tile-image > span:first-child {
+    left: 12px;
+    top: 14px;
+    font-size: 6px;
+  }
+  .collection-arrow {
+    width: 32px;
+    height: 32px;
+    right: 12px;
+    bottom: 12px;
+  }
+  .collection-arrow svg {
+    width: 18px;
+  }
+  .shoply-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shoply-story {
+    margin-bottom: 60px;
+  }
+  .story-photo {
+    min-height: 420px;
+  }
+  .story-copy {
+    padding: 35px 9%;
+  }
+  .story-copy h2 {
+    font-size: 30px;
+  }
+  .story-copy > p:not(.overline) {
+    font-size: 11px;
+  }
+  .story-signature {
+    margin-top: 30px;
+  }
+  .shoply-footer-top {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    padding-top: 45px;
+  }
+  .footer-philosophy {
+    grid-column: 1 / -1;
+    max-width: 440px;
+  }
+  .shoply-footer-bottom {
+    font-size: 8px;
+  }
+  .page {
+    padding: 40px 5% 60px;
+  }
+}
+@media (max-width: 540px) {
+  .shoply-header {
+    height: 68px;
+  }
+  .shoply-header .nav {
+    top: 68px;
+  }
+  .shoply-header .header-actions {
+    gap: 2px;
+  }
+  .shoply-header .wishlist-icon {
+    display: none;
+  }
+  .shoply-header .icon-button {
+    min-width: 32px;
+  }
+  .shoply-wordmark {
+    font-size: 31px;
+  }
+  .shoply-home {
+    padding: 16px 4% 0;
+  }
+  .editorial-hero {
+    grid-template-columns: 1fr;
+  }
+  .editorial-hero-copy {
+    padding: 39px 8% 34px;
+  }
+  .editorial-hero-copy .overline {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .editorial-hero h1 {
+    font-size: clamp(54px, 15vw, 74px);
+    letter-spacing: -3px;
+    margin: 26px 0 20px;
+  }
+  .hero-description {
+    font-size: 12px;
+    max-width: 280px;
+  }
+  .hero-links {
+    gap: 20px;
+  }
+  .hero-links .editorial-link {
+    font-size: 10px;
+    gap: 9px;
+  }
+  .hero-footnote {
+    display: none;
+  }
+  .editorial-hero-photo {
+    height: 420px;
+  }
+  .editorial-hero-photo > img {
+    height: 97%;
+  }
+  .hero-monogram {
+    font-size: 400px;
+    top: 60px;
+    left: 0;
+  }
+  .hero-caption {
+    padding: 14px 16px;
+    bottom: 20px;
+  }
+  .service-line {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 21px 5px;
+    font-size: 9px;
+  }
+  .service-line svg {
+    width: 14px;
+  }
+  .collection-edit,
+  .shoply-arrivals {
+    padding-top: 47px;
+  }
+  .section-heading {
+    display: block;
+    margin-bottom: 25px;
+  }
+  .section-heading h2 {
+    font-size: 31px;
+  }
+  .section-heading .overline {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+  }
+  .section-heading > .editorial-link {
+    margin-top: 17px;
+    font-size: 10px;
+  }
+  .collection-edit-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .collection-tile-image {
+    aspect-ratio: 1.12;
+  }
+  .collection-tile-copy {
+    padding-top: 15px;
+  }
+  .collection-tile-copy h3 {
+    font-size: 23px;
+  }
+  .collection-tile-copy p {
+    font-size: 11px;
+  }
+  .collection-tile-image > span:first-child {
+    font-size: 8px;
+    left: 18px;
+    top: 18px;
+  }
+  .collection-arrow {
+    width: 40px;
+    height: 40px;
+  }
+  .shoply-categories {
+    gap: 17px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-top: 5px;
+  }
+  .shoply-categories button {
+    font-size: 10px;
+    flex: 0 0 auto;
+  }
+  .shoply-product-grid {
+    gap: 27px 12px;
+  }
+  .fashion-visual {
+    aspect-ratio: 0.69;
+  }
+  .fashion-image-link img {
+    padding: 24px 0 0;
+  }
+  .fashion-sale {
+    font-size: 6px;
+    letter-spacing: 0.4px;
+    top: 16px;
+    left: 9px;
+  }
+  .fashion-heart {
+    width: 29px;
+    height: 29px;
+    top: 7px;
+    right: 7px;
+  }
+  .fashion-heart svg {
+    width: 15px;
+  }
+  .fashion-add {
+    left: 7px;
+    right: 7px;
+    bottom: 7px;
+    font-size: 9px;
+    min-height: 34px;
+  }
+  .fashion-card-info {
+    padding-top: 12px;
+  }
+  .fashion-product-name {
+    font-size: 11px;
+  }
+  .fashion-category {
+    font-size: 8px;
+  }
+  .fashion-card-info p {
+    font-size: 11px;
+  }
+  .fashion-card-info del {
+    font-size: 9px;
+  }
+  .shoply-arrivals {
+    padding-bottom: 50px;
+  }
+  .shoply-story {
+    grid-template-columns: 1fr;
+    margin-bottom: 50px;
+  }
+  .story-photo {
+    min-height: 380px;
+  }
+  .story-copy {
+    padding: 38px 8% 40px;
+  }
+  .story-copy h2 {
+    font-size: 36px;
+  }
+  .story-copy > p:not(.overline) {
+    font-size: 12px;
+  }
+  .shoply-footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 38px 25px;
+    padding: 40px 6%;
+  }
+  .footer-intro {
+    grid-column: 1/-1;
+  }
+  .footer-intro p {
+    font-size: 34px;
+  }
+  .shoply-footer h4 {
+    margin-bottom: 20px;
+    font-size: 9px;
+  }
+  .shoply-footer-bottom {
+    flex-wrap: wrap;
+    gap: 17px;
+    padding: 22px 6%;
+  }
+  .shoply-footer-bottom > span:first-child {
+    width: 100%;
+  }
+  .page-title,
+  .auth-panel h1,
+  .detail-copy h1 {
+    font-size: 34px;
+  }
+  .product-grid {
+    gap: 28px 12px;
+  }
+  .shoply-header .nav.open {
+    font-size: 12px;
+    gap: 24px;
+  }
+  .search-bar {
+    padding: 15px 4%;
+    gap: 8px;
+  }
+  .search-bar > svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collection-tile img,
+  .fashion-image-link img {
+    transition: none;
+  }
+}
+/* Browser-review refinements. */
+.overline {
+  text-decoration: none;
+}
+.shoply-header .nav {
+  font-weight: 400;
+}
+.hero-caption > span {
+  flex: 1;
+}
+.hero-caption > svg {
+  flex: 0 0 auto;
+}
+.photo-index {
+  font-size: 8px;
+  letter-spacing: 1.4px;
+}
+.story-copy h2 {
+  font-weight: 400;
+}
+.shoply-collections-page {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
+  margin-top: 40px;
+}
+.prose h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+}
+@media (max-width: 800px) {
+  .shoply-collections-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 18px;
+  }
+}
+@media (max-width: 540px) {
+  .collection-edit-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding-bottom: 18px;
+    scrollbar-width: thin;
+    scrollbar-color: #b1b8a5 #eeeee6;
+  }
+  .collection-edit-grid > a {
+    scroll-snap-align: start;
+  }
+  .collection-tile-image {
+    aspect-ratio: 0.95;
+  }
+  .fashion-product-name {
+    font-size: 12px;
+  }
+  .fashion-card-info p {
+    font-size: 12px;
+  }
+  .hero-description {
+    font-size: 13px;
+  }
+  .shoply-collections-page .collection-tile-copy h3 {
+    font-size: 22px;
+  }
+  .shoply-collections-page .collection-tile-image {
+    aspect-ratio: 0.72;
+  }
+}
+.photo-product img {
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+}
