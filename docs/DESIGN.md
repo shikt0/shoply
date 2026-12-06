@@ -1,32 +1,30 @@
 # Shoply design system
 
-Shoply is now an independent editorial fashion storefront. The user authorized replacing the earlier reference recreation completely; the coral page frame, fashion capsules, and old typography are retired.
+Shoply keeps its fashion catalog while adopting the retail layout of the latest supplied reference: prominent search, category shortcuts, a main feature beside an offer, three collection cards, a dark campaign panel, and compact product cards. Electronics imagery and products are not used.
 
 ## Visual direction
 
-- Warm ivory paper (`#faf9f6`), dark ink (`#292d28`), and restrained olive (`#424b3d`).
-- Georgia display typography with italic accents, paired with DM Sans for interface text and a Manrope Shoply wordmark.
-- Borderless page shell, quiet 1px dividers, rectangular controls, generous spacing, and neutral photographic backgrounds.
-- Split editorial hero featuring the midnight dress; the caption links to the actual product record.
-- Three collection stories linked to database categories, an eight-product selection with category filters, and a journal feature.
-- Product information sits beneath photography. Save and add-to-cart controls remain visible and operable on touchscreens and with keyboard input.
-- At narrow widths the hero stacks, product cards use two columns, and collection stories use a native horizontally scrollable row with scroll snapping. All collections also have a dedicated browsable page.
+- White page canvas, charcoal (`#252a28`), orange (`#f56313`), and a darker orange (`#c84b09`) for price and label text.
+- Manrope headings and wordmark with DM Sans interface text. Consistent rounded cards and controls, quiet dividers, and no outer page border.
+- Three manually selectable featured outfits. Their prices and product destinations come from the catalog API. No automatic carousel movement or fabricated countdown.
+- Burgundy coat offer uses its actual catalog price and comparison price. Collection cards and category shortcuts link to database categories.
+- Product cards expose price, discount, stock-aware Add to cart, wishlist, product details, and real review data when present.
+- Desktop uses a four-column product grid. Tablet and mobile use two columns. Mobile collection cards scroll horizontally, and the main navigation opens from an explicit menu button.
+- Forms, product details, account panels, checkout, and the footer share the charcoal/orange palette. Keyboard focus remains visible; reduced-motion settings disable transitions.
 
 ## Implementation
 
-`client/src/shoply.css` is the active visual system layered over shared commerce/layout styles. The unused reference stylesheet and obsolete coral override block were removed. React routing, session state, wishlist, pricing, inventory validation, checkout, and order/admin APIs retain their existing contracts.
+`client/src/retail.css` supplies the current visual layer over existing shared commerce and collection layouts. `client/src/site.js` defines the fashion departments used by navigation and homepage filtering. React routing, authentication, wishlist, server-side pricing, checkout, and admin APIs retain their contracts.
 
-The UI, document title, footer, journal, seed branding, and existing fashion demo product brands now use Shoply. Legacy product-detail brand labels are normalized for compatibility with older persistent demo databases.
+Promotional photography is illustrative demo merchandise. The existing generated fashion portraits are documented in [ASSETS.md](ASSETS.md). No electronics assets were added to the application.
 
 ## Visual review
 
-Three homepage browser captures are retained under `docs/shoply-1-*`, `docs/shoply-2-*`, and `docs/shoply-final-*`. Refinements included removing a Tailwind `overline` decoration collision, correcting mobile sentence spacing, compacting collection browsing, preserving tablet portrait proportions, fixing photographic shoe-card crops, and removing old coral form styles.
+Initial captures under `shoply-retail-1-*` were inspected at 1440px, 768px, and 390px. Refinements enlarged mobile purchase controls, unified form and account typography, removed the noninteractive currency dropdown affordance, and reduced footer padding. Final captures are linked below.
 
-Final homepage captures cover desktop 1440px, tablet 768px, and mobile 390px. Additional page checks cover home, catalog, collections, cart, and login at three sizes. Image decoding and horizontal page-overflow checks are automated by the capture scripts. Screenshots were visually inspected, including the login, checkout, collections, and admin views.
+- [Desktop](shoply-retail-final-desktop.png)
+- [Hero](shoply-retail-final-hero.png)
+- [Tablet](shoply-retail-final-tablet.png)
+- [Mobile](shoply-retail-final-mobile.png)
 
-- [Desktop](shoply-final-desktop.png)
-- [Hero](shoply-final-hero.png)
-- [Mobile](shoply-final-mobile.png)
-- [Tablet](shoply-final-tablet.png)
-
-Existing fashion portraits are generated illustrative merchandise; see ASSETS.md. No new image-generation calls were needed for this redesign. Deployment, online payments, and real fulfillment remain outside the verified local demo.
+The capture scripts assert image decoding, eight featured products, and no horizontal page overflow. A separate check covers home, catalog, collections, cart, and login at three sizes. Browser tests cover featured outfit navigation, category filtering, collection cards, header search, and the existing purchase/account/admin workflows. See [VERIFICATION.md](VERIFICATION.md) for results and scope limits.

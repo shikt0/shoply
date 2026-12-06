@@ -14,6 +14,7 @@ for (const width of [1364, 768, 390]) {
     await page.goto('http://127.0.0.1:5188' + path);
     await page.locator('main').waitFor();
     if (name === 'home' || name === 'shop') await page.locator('.fashion-card').first().waitFor();
+    if (name === 'collections') await page.locator('.collection-tile').first().waitFor();
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(

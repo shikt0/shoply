@@ -11,7 +11,11 @@ export function useLoad(loader, deps = []) {
     setState({ key, data: null, loading: true, error: '' });
     loader()
       .then((data) => active && setState({ key, data, loading: false, error: '' }))
-      .catch((e) => active && setState({ key, data: null, loading: false, error: e.message }));
+      .catch(
+        (e) =>
+          active &&
+          setState({ key, data: null, loading: false, error: e.message, errorStatus: e.status }),
+      );
     return () => {
       active = false;
     };

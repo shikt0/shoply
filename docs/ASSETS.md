@@ -1,6 +1,6 @@
 # Storefront artwork
 
-The current Shoply storefront uses an independent ivory-and-olive editorial design. It reuses the locally generated transparent fashion portraits listed below. These assets were originally created during the earlier screenshot-recreation phase; the current design no longer attempts to copy that reference. See [design notes](DESIGN.md).
+The current Shoply storefront uses the latest retail-layout reference with charcoal and orange styling, while retaining fashion products as requested. It reuses the locally generated transparent fashion portraits listed below. These assets were originally created during the earlier fashion screenshot-recreation phase. See [design notes](DESIGN.md).
 
 ## Generated assets
 

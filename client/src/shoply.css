@@ -754,9 +754,9 @@ textarea:focus {
   background: #edeee5;
 }
 .summary h2,
-.empty h2,
+:is(.empty h1, .empty h2),
 .subheading,
-.auth-art h1 {
+.auth-art h2 {
   font-family: Georgia, serif;
   letter-spacing: -0.8px;
 }
@@ -793,7 +793,7 @@ textarea:focus {
   background-repeat: no-repeat;
   color: #3e4734;
 }
-.auth-art h1,
+.auth-art h2,
 .auth-art .eyebrow,
 .auth-art p {
   color: #3e4734;

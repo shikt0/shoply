@@ -777,7 +777,7 @@ small {
   align-items: center;
   gap: 20px;
 }
-.empty h2 {
+:is(.empty h1, .empty h2) {
   font-size: 27px;
 }
 .empty p {
@@ -964,7 +964,7 @@ details p {
   flex-direction: column;
   justify-content: center;
 }
-.auth-art h1 {
+.auth-art h2 {
   font-size: 70px;
   line-height: 1.1;
   margin: 25px 0;
@@ -1691,7 +1691,7 @@ td select {
   .auth-art {
     padding: 40px 10%;
   }
-  .auth-art h1 {
+  .auth-art h2 {
     font-size: 50px;
   }
   .auth-panel {
@@ -2072,7 +2072,7 @@ td select {
     padding: 35px 7%;
     min-height: 230px;
   }
-  .auth-art h1 {
+  .auth-art h2 {
     font-size: 42px;
     margin: 15px 0;
   }
@@ -2161,7 +2161,7 @@ td select {
   .empty {
     padding: 45px 10px;
   }
-  .empty h2 {
+  :is(.empty h1, .empty h2) {
     font-size: 25px;
   }
 }

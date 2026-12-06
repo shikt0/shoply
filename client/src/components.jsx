@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   Search,
   Heart,
@@ -14,62 +14,102 @@ import {
   ShieldCheck,
   PackageCheck,
   Leaf,
+  Zap,
+  ChevronDown,
+  LayoutGrid,
+  Shirt,
+  Layers,
+  Footprints,
+  Sparkles,
+  Ruler,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from './store';
-import { money } from './api';
+import { money, api } from './api';
+import { useLoad } from './hooks';
+import { departments } from './site';
+const departmentIcons = [Sparkles, Shirt, Ruler, Shirt, Layers, Footprints];
 export function Header() {
   const { cart, user } = useStore();
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false),
-    [search, setSearch] = useState(false);
+  const location = useLocation();
+  const onDeals = new URLSearchParams(location.search).get('deals') === 'true';
+  const [open, setOpen] = useState(false);
+  const { data: categories } = useLoad(() => api('/categories'));
+  const categoryLink = (name) => {
+    const c = categories?.find((c) => c.name === name);
+    return c ? `/shop?category=${c._id}` : '/shop';
+  };
   return (
     <>
-      <div className="shoply-announcement">
-        <span>Considered style. Everyday possibility.</span>
-        <Link to="/help">
-          Complimentary shipping on orders $100+ <ArrowUpRight size={12} />
-        </Link>
+      <div className="retail-topbar">
+        <div>
+          <span>
+            <Truck size={13} /> Free shipping on orders $100+
+          </span>
+          <span className="topbar-separator" />
+          Made for your everyday.
+        </div>
+        <div>
+          <Link to="/account">Track your order</Link>
+          <Link to="/help">Help & support</Link>
+          <span>USD $</span>
+        </div>
       </div>
-      <header className="header shoply-header">
-        <Link className="shoply-wordmark" to="/" aria-label="Shoply home">
-          shoply
+      <header className="retail-header">
+        <Link className="retail-logo" to="/" aria-label="Shoply home">
+          <span>
+            <Zap size={25} fill="currentColor" />
+          </span>
+          shoply<span className="logo-dot">.</span>
         </Link>
-        <nav
-          className={open ? 'nav open' : 'nav'}
-          aria-label="Main navigation"
-          onClick={() => setOpen(false)}
+        <form
+          className="retail-search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const f = new FormData(e.target);
+            const q = new URLSearchParams();
+            if (f.get('q')) q.set('q', f.get('q'));
+            if (f.get('category')) q.set('category', f.get('category'));
+            navigate(`/shop?${q}`);
+            setOpen(false);
+          }}
         >
-          <NavLink to="/shop">Shop</NavLink>
-          <NavLink to="/collections">Collections</NavLink>
-          <NavLink to="/journal">The journal</NavLink>
-          <NavLink to="/about">Our story</NavLink>
-        </nav>
-        <div className="header-actions">
-          <button
-            className="icon-button"
-            aria-label="Search products"
-            aria-expanded={search}
-            onClick={() => setSearch(!search)}
-          >
-            <Search size={20} strokeWidth={1.4} />
+          <input name="q" aria-label="Search the store" placeholder="Search your next favorite…" />
+          <select name="category" aria-label="Search category">
+            <option value="">All categories</option>
+            {categories
+              ?.filter((c) => departments.includes(c.name))
+              .map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+          </select>
+          <button aria-label="Search store">
+            <Search size={20} />
           </button>
+        </form>
+        <div className="retail-header-actions">
           <Link
-            className="icon-button account-icon"
-            aria-label="My account"
+            className="retail-account"
             to={user ? '/account' : '/login'}
+            aria-label="My account"
           >
-            <UserRound size={20} strokeWidth={1.4} />
+            <UserRound size={21} />
+            <span>
+              <small>{user ? 'Welcome back' : 'Hello, sign in'}</small>My account
+            </span>
           </Link>
-          <Link className="icon-button wishlist-icon" aria-label="Your wishlist" to="/wishlist">
-            <Heart size={20} strokeWidth={1.4} />
+          <Link className="retail-icon" aria-label="Your wishlist" to="/wishlist">
+            <Heart size={21} />
           </Link>
-          <Link className="shoply-cart" aria-label="Shopping cart" to="/cart">
-            <ShoppingCart size={20} strokeWidth={1.4} />
+          <Link className="retail-cart" aria-label="Shopping cart" to="/cart">
+            <ShoppingCart size={22} />
             <span>{cart.reduce((n, i) => n + i.quantity, 0)}</span>
           </Link>
           <button
-            className="icon-button menu-button"
+            className="retail-menu"
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
@@ -78,28 +118,48 @@ export function Header() {
           </button>
         </div>
       </header>
-      {search && (
-        <form
-          className="search-bar"
-          onSubmit={(e) => {
-            e.preventDefault();
-            navigate(`/shop?q=${encodeURIComponent(new FormData(e.target).get('q'))}`);
-            setSearch(false);
-          }}
+      <div className="retail-nav">
+        <Link className="all-departments" to="/collections">
+          <LayoutGrid size={16} /> All categories <ChevronDown size={14} />
+        </Link>
+        <nav
+          className={open ? 'open' : ''}
+          aria-label="Main navigation"
+          onClick={() => setOpen(false)}
         >
-          <Search size={18} />
-          <input name="q" aria-label="Search" placeholder="Find your next favorite…" autoFocus />
-          <button className="btn small">Search</button>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="Close search"
-            onClick={() => setSearch(false)}
+          <NavLink
+            to="/shop"
+            className={() => (location.pathname === '/shop' && !onDeals ? 'active' : '')}
           >
-            <X size={18} />
-          </button>
-        </form>
-      )}
+            Shop
+          </NavLink>
+          <NavLink
+            to="/shop?deals=true"
+            className={() => (location.pathname === '/shop' && onDeals ? 'active' : '')}
+          >
+            Deals
+          </NavLink>
+          <NavLink to="/collections">Collections</NavLink>
+          <NavLink to="/about">About us</NavLink>
+          <NavLink to="/help">Contact</NavLink>
+        </nav>
+        <Link className="nav-offer" to="/shop?deals=true">
+          <Zap size={15} /> New season. Your kind of style. <ArrowUpRight size={13} />
+        </Link>
+      </div>
+      <div className="retail-departments">
+        {departments.map((name, i) => {
+          const Icon = departmentIcons[i % departmentIcons.length];
+          return (
+            <Link key={name} to={categoryLink(name)}>
+              <span className={`department-icon dept-${i}`}>
+                <Icon size={22} strokeWidth={1.6} />
+              </span>
+              {name}
+            </Link>
+          );
+        })}
+      </div>
     </>
   );
 }
@@ -220,52 +280,61 @@ export function ProductCard({ product: p }) {
 export function FashionCard({ product: p }) {
   const { add, wishlist, user } = useStore();
   return (
-    <article className="fashion-card">
-      <div className={`fashion-visual ${p.images[0].startsWith('https:') ? 'photo-product' : ''}`}>
-        <Link className="fashion-image-link" to={`/product/${p._id}`}>
+    <article className="fashion-card retail-product">
+      <div className="retail-product-image">
+        <Link to={`/product/${p._id}`}>
           <img src={p.images[0]} alt={p.name} loading="lazy" />
         </Link>
-        {p.compareAt > p.price && <span className="fashion-sale">THE SALE EDIT</span>}
-        <button
-          className={`fashion-heart ${user?.wishlist.includes(p._id) ? 'saved' : ''}`}
-          aria-label={`Save ${p.name}`}
-          onClick={() => wishlist(p)}
-        >
-          <Heart
-            size={18}
-            strokeWidth={1.3}
-            fill={user?.wishlist.includes(p._id) ? 'currentColor' : 'none'}
-          />
-        </button>
-        <button
-          className="fashion-add"
-          onClick={() => add(p)}
-          aria-label={`Add ${p.name} to cart`}
-          disabled={!p.inventory}
-        >
-          <Plus size={16} />
-          {p.inventory ? 'Add to cart' : 'Sold out'}
-        </button>
-      </div>
-      <div className="fashion-card-info">
-        <span className="fashion-category">{p.category?.name || 'The Shoply edit'}</span>
-        <Link to={`/product/${p._id}`} className="fashion-product-name">
-          {p.name}
-        </Link>
-        <p>
-          {money(p.price)} {p.compareAt > p.price && <del>{money(p.compareAt)}</del>}
-        </p>
-        {p.reviewCount > 0 && (
-          <span className="fashion-rating">
-            <Star size={10} fill="currentColor" />
-            {p.rating.toFixed(1)} · {p.reviewCount} {p.reviewCount === 1 ? 'review' : 'reviews'}
+        {p.compareAt > p.price && (
+          <span className="retail-product-badge">
+            Save {Math.round((1 - p.price / p.compareAt) * 100)}%
           </span>
         )}
+        <button
+          aria-label={`Save ${p.name}`}
+          className={`retail-save ${user?.wishlist.includes(p._id) ? 'saved' : ''}`}
+          onClick={() => wishlist(p)}
+        >
+          <Heart size={16} fill={user?.wishlist.includes(p._id) ? 'currentColor' : 'none'} />
+        </button>
+      </div>
+      <div className="retail-product-copy">
+        <div className="retail-product-meta">
+          <span>{p.brand === 'LULU CLOTHES' ? 'SHOPLY' : p.brand}</span>
+          <span>
+            {p.reviewCount ? (
+              <>
+                <Star size={11} fill="currentColor" />
+                {p.rating.toFixed(1)} ({p.reviewCount})
+              </>
+            ) : (
+              'New arrival'
+            )}
+          </span>
+        </div>
+        <Link className="fashion-product-name" to={`/product/${p._id}`}>
+          {p.name}
+        </Link>
+        <p className="retail-product-price">
+          {money(p.price)} {p.compareAt > p.price && <del>{money(p.compareAt)}</del>}
+        </p>
+        <div className="retail-product-bottom">
+          <button
+            onClick={() => add(p)}
+            disabled={!p.inventory}
+            aria-label={`Add ${p.name} to cart`}
+          >
+            <ShoppingCart size={14} />
+            {p.inventory ? 'Add to cart' : 'Sold out'}
+          </button>
+          <Link aria-label={`View ${p.name}`} to={`/product/${p._id}`}>
+            <ArrowUpRight size={18} />
+          </Link>
+        </div>
       </div>
     </article>
   );
 }
-
 export function ProductGrid({ products }) {
   return (
     <div className="product-grid">
@@ -310,11 +379,12 @@ export function Empty({
   text,
   link = '/shop',
   action = 'Explore the collection',
+  heading: Heading = 'h2',
 }) {
   return (
     <div className="empty">
       <ShoppingCart size={38} strokeWidth={1} />
-      <h2>{title}</h2>
+      <Heading>{title}</Heading>
       <p>{text}</p>
       <Link className="btn" to={link}>
         {action}

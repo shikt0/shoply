@@ -26,6 +26,22 @@ export function StoreProvider({ children }) {
       return [];
     }
   });
+  const [coupon, setCoupon] = useState(() => {
+    try {
+      return (localStorage.getItem('shoply-coupon-v1') || '').slice(0, 24);
+    } catch {
+      return '';
+    }
+  });
+  useEffect(() => {
+    try {
+      if (cart.length && coupon) localStorage.setItem('shoply-coupon-v1', coupon);
+      else localStorage.removeItem('shoply-coupon-v1');
+    } catch {
+      /* Storage may be unavailable. */
+    }
+    if (!cart.length && coupon) setCoupon('');
+  }, [cart.length, coupon]);
   useEffect(() => {
     api('/auth/me')
       .then(setUser)
@@ -41,8 +57,16 @@ export function StoreProvider({ children }) {
   }, [cart]);
   const add = (p, quantity = 1) => {
     if (p.inventory < 1) return toast.error('This item is sold out');
+    const current = cart.find((i) => i._id === p._id);
+    const limit = Math.min(20, p.inventory);
+    if (!current && cart.length >= 50)
+      return toast.error('Your cart can hold up to 50 different products');
+    if (current && current.quantity >= limit)
+      return toast.error('You have reached the available quantity limit');
     setCart((items) => {
       const existing = items.find((i) => i._id === p._id);
+      if ((!existing && items.length >= 50) || (existing && existing.quantity >= limit))
+        return items;
       return existing
         ? items.map((i) =>
             i._id === p._id
@@ -77,7 +101,9 @@ export function StoreProvider({ children }) {
     }
   };
   return (
-    <Store.Provider value={{ user, setUser, authLoading, cart, setCart, add, wishlist }}>
+    <Store.Provider
+      value={{ user, setUser, authLoading, cart, setCart, coupon, setCoupon, add, wishlist }}
+    >
       {children}
     </Store.Provider>
   );

@@ -6,9 +6,9 @@ Verified on **December 6, 2026**, on Windows with Node **22.15.0**, a real isola
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| `npm test` | **12 passed, 0 failed** | Real MongoDB integration/security suite, about 21 seconds after binary download |
-| `npm run build` | **Passed** | Vite production build; main JS 316.88 kB / 101.31 kB gzip, lazy admin JS 12.92 kB / 4.24 kB gzip |
-| `PLAYWRIGHT_PRODUCTION=true npm run test:e2e` | **5 passed, 0 failed** | All browser workflows ran against `vite preview` serving the built bundle, about 28 seconds |
+| `npm test` | **13 passed, 0 failed** | Real MongoDB integration/security suite, 32.1 seconds |
+| `npm run build` | **Passed** | Vite production build; main JS 325.87 kB / 103.85 kB gzip, lazy admin JS 12.62 kB / 4.17 kB gzip |
+| `PLAYWRIGHT_PRODUCTION=true npm run test:e2e` | **6 passed, 0 failed** | Browser workflows ran against the final retail production bundle, 41.5 seconds |
 | `npm run format:check` | **Passed** | All source/config files matched Prettier formatting |
 | `npm run validate:deployment` | **Passed** | Render Blueprint validated against the current official JSON schema |
 | Dependency install audit | **0 vulnerabilities reported** | npm audit output after final dependency installation; this is not a penetration test |
@@ -33,10 +33,11 @@ Verified on **December 6, 2026**, on Windows with Node **22.15.0**, a real isola
 ## Browser coverage
 
 1. Desktop homepage loads eight featured products; mobile menu works; 390px homepage has no horizontal overflow; no uncaught page errors in this flow.
-2. Sign-in → search → wishlist → detail → bag → HELLO10 → shipping → COD order → order history.
+2. Sign-in → search → wishlist → detail → cart → HELLO10 → shipping → COD order → order history.
 3. Admin sign-in → overview → product creation → category creation → promotion creation.
 4. Admin fulfillment through Delivered → customer review → profile update → catalog price filter, sort, and pagination.
-5. Guest bag survives reload; discount survives registration redirect; mobile checkout renders without horizontal overflow.
+5. Guest cart survives reload; discount survives registration redirect; mobile checkout renders without horizontal overflow.
+6. Featured outfit controls lead to matching product details; category tabs and collection cards filter fashion products; header search combines keyword and category.
 
 Screenshots: [desktop home](home-desktop.png), [mobile home](home-mobile.png), [admin](admin-desktop.png), [orders](orders-desktop.png), [mobile checkout](checkout-mobile.png).
 
@@ -105,3 +106,14 @@ Production build and formatting passed. Browser verification covered home, shop,
 The user authorized a new visual direction and the Shoply name. Replaced the reference-copy design with ivory/olive editorial surfaces, serif headlines, a new hero, collection stories, category-filtered products, visible purchase controls, and matching commerce/account/admin styling. Removed the obsolete reference stylesheet and coral override block. Rebranded the fashion seed and existing local demo product records; API contracts and database schemas are preserved.
 
 Final production build passed: main JavaScript 319.93 kB (101.80 kB gzip), CSS 49.83 kB (11.58 kB gzip). All 13 API tests passed; all five production-browser workflows passed in 35.6 seconds; formatting passed. All homepage images decoded at desktop/tablet/mobile sizes. Fifteen page/viewport checks passed for home, catalog, collections, cart, and login. Three visual review passes are documented in [DESIGN.md](DESIGN.md). Existing deployment/payment/fulfillment limitations remain unchanged.
+
+## Retail reference adaptation — December 6, 2026
+
+Kept the fashion catalog at the user's explicit request and adapted the latest electronics reference's layout to clothing: searchable header, category shortcuts, three selectable hero outfits, a live-price offer panel, collection cards, charcoal campaign, and rounded product cards. Shared account, checkout, catalog, and footer styling uses the new palette.
+
+- Production build passed: main JS 325.87 kB (103.85 kB gzip), CSS 78.87 kB (16.97 kB gzip).
+- All 13 API integration/security tests passed. All six production-browser workflows passed in 41.5 seconds.
+- The new merchandising test initially used an overly strict label-text selector; changing it to the accessible combobox role fixed the test. The collection itself correctly loaded two denim products. No browser test remains failing.
+- All 15 page/viewport checks passed for home, catalog, collections, cart, and login. Homepage images decoded at desktop 1440px, tablet 768px, and mobile 390px with no page overflow. Final screenshots are linked in DESIGN.md.
+- Browser-created product fixtures were archived after verification; 16 active fashion products remain in the local demo. Existing user orders and accounts were preserved.
+- No deployment, dependency, payment, or backend/schema changes were made. Hosting validation and dependency audit entries above remain from the earlier implementation, not a new cloud deployment or audit.

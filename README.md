@@ -1,6 +1,6 @@
-# Shoply — Everyday, exceptional.
+# Shoply — Your next favorites.
 
-An editorial MERN fashion storefront with warm ivory surfaces, olive accents, expressive serif typography, and considered photography. Includes transactional checkout and an integrated store-management dashboard. See [design notes](docs/DESIGN.md) and [artwork notes](docs/ASSETS.md).
+A MERN fashion storefront with a search-focused retail layout, charcoal and orange accents, rounded product cards, and fashion photography. Includes transactional checkout and an integrated store-management dashboard. See [design notes](docs/DESIGN.md) and [artwork notes](docs/ASSETS.md).
 
 Built for portfolio walkthroughs and interview demonstrations. This is a demo store: it does not ship real products or collect online payments. See [verification](docs/VERIFICATION.md) for the exact checks performed and remaining limitations.
 
@@ -14,7 +14,7 @@ Built for portfolio walkthroughs and interview demonstrations. This is a demo st
 
 ## What is included
 
-- Responsive homepage, editorial collections, featured products, promotional offer, skeletons, empty states, and toast feedback.
+- Responsive homepage, three selectable featured looks, fashion collections, live catalog offers, skeletons, empty states, and toast feedback.
 - Product catalog with full-text search, category and price filters, deterministic sorting, and pagination.
 - JWT registration/login, profile and password editing, revocable sessions, and customer/admin authorization.
 - Browser-persisted shopping cart, account-persisted wishlist, server-calculated quotes, promo codes, shipping form, and cash-on-delivery checkout.

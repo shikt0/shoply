@@ -1,0 +1,2129 @@
+/* Shoply retail: fashion photography, warm accents, clear shopping controls. */
+:root {
+  --ink: #252a28;
+  --muted: #737976;
+  --paper: #fff;
+  --line: #e7e9e8;
+  --olive: #252a28;
+  --accent: #c84b09;
+  --orange: #f56313;
+  background: #fff;
+}
+body,
+#root {
+  background: #fff;
+}
+h1,
+h2,
+h3 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline-color: var(--accent);
+}
+.btn {
+  border-radius: 28px;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 13px 21px;
+}
+.btn:hover {
+  background: #414944;
+  border-color: #414944;
+  color: #fff;
+}
+.btn.accent {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #191d1b;
+}
+.btn.accent:hover {
+  background: #ff853f;
+}
+.btn.outline,
+.btn.bordered {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: #fff;
+}
+.btn.outline:hover,
+.btn.bordered:hover {
+  background: #f5f6f5;
+}
+.retail-topbar {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px max(5%, calc((100% - 1280px) / 2));
+  background: #fff3eb;
+  font-size: 10px;
+  color: #565b57;
+}
+.retail-topbar > div,
+.retail-topbar span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.retail-topbar > div {
+  gap: 22px;
+}
+.retail-topbar .topbar-separator {
+  width: 1px;
+  height: 12px;
+  background: #dacfc6;
+  margin: 0 -6px;
+}
+.retail-topbar a:hover {
+  color: var(--accent);
+}
+.retail-header {
+  max-width: 1422px;
+  margin: auto;
+  padding: 24px 5%;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+.retail-logo {
+  display: inline-flex;
+  align-items: center;
+  font:
+    800 36px/1 'Manrope',
+    sans-serif;
+  letter-spacing: -2px;
+  flex-shrink: 0;
+}
+.retail-logo > span:first-child {
+  display: grid;
+  place-items: center;
+  height: 37px;
+  width: 34px;
+  margin-right: 7px;
+  color: var(--orange);
+  transform: rotate(-8deg);
+}
+.retail-logo .logo-dot {
+  color: var(--orange);
+}
+.retail-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background: #fafbfa;
+}
+.retail-search input {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  flex: 1;
+  font-size: 12px;
+  padding: 9px 14px;
+}
+.retail-search select {
+  width: 132px;
+  padding: 4px 7px;
+  border: 0;
+  border-left: 1px solid #daddda;
+  border-radius: 0;
+  background: transparent;
+  font-size: 10px;
+}
+.retail-search button {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  background: var(--orange);
+  flex-shrink: 0;
+  color: #1d211f;
+}
+.retail-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.retail-account {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.retail-account small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+.retail-icon,
+.retail-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 30px;
+}
+.retail-cart {
+  position: relative;
+  padding-right: 6px;
+}
+.retail-cart > span {
+  position: absolute;
+  right: -4px;
+  top: -1px;
+  background: var(--orange);
+  border: 2px solid #fff;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 700;
+}
+.retail-menu {
+  display: none;
+}
+.retail-nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  max-width: 1280px;
+  margin: auto;
+  padding: 0 0 15px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.all-departments {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ink);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 24px;
+  font-size: 11px;
+}
+.all-departments svg:last-child {
+  margin-left: 18px;
+}
+.retail-nav nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 11px;
+  font-weight: 550;
+}
+.retail-nav nav a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+.retail-nav nav a:hover,
+.retail-nav nav a.active {
+  color: var(--accent);
+}
+.nav-offer {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: var(--accent);
+}
+.retail-departments {
+  display: flex;
+  justify-content: center;
+  gap: 76px;
+  max-width: 1280px;
+  margin: auto;
+  padding: 17px 0 19px;
+}
+.retail-departments > a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  min-width: 54px;
+}
+.department-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 12px;
+  background: #ffede8;
+  color: #b33d56;
+  transition: transform 0.2s;
+}
+.dept-1 {
+  background: #f4e8fa;
+  color: #8f5caa;
+}
+.dept-2 {
+  background: #e5efff;
+  color: #4573b5;
+}
+.dept-3 {
+  background: #fff3d5;
+  color: #a7751a;
+}
+.dept-4 {
+  background: #e6f1e9;
+  color: #4c7e5b;
+}
+.dept-5 {
+  background: #f1e9e2;
+  color: #9a7055;
+}
+.retail-departments > a:hover .department-icon {
+  transform: translateY(-3px);
+}
+.retail-home {
+  max-width: 1280px;
+  margin: auto;
+  padding-bottom: 0;
+}
+.retail-hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 18px;
+}
+.retail-hero {
+  min-height: 408px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(112deg, #eaf2fa 0%, #f3f1ed 42%, #ffdbc7 100%);
+}
+.retail-hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 43px 0 28px 38px;
+  width: 62%;
+}
+.retail-kicker {
+  color: var(--accent);
+  font-size: 9px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.retail-kicker > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.retail-hero h1 {
+  font-size: clamp(30px, 2.7vw, 40px);
+  line-height: 1.16;
+  letter-spacing: -0.055em;
+  margin: 17px 0 15px;
+  font-weight: 800;
+}
+.retail-hero h1 > span {
+  color: var(--accent);
+}
+.retail-hero-copy > p {
+  max-width: 300px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #626863;
+}
+.hero-assurances {
+  display: flex;
+  gap: 19px;
+  margin-top: 18px;
+  font-size: 9px;
+}
+.hero-assurances > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-assurances svg {
+  color: #717a73;
+}
+.retail-hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 22px;
+}
+.retail-hero-cta > strong {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1.1;
+}
+.retail-hero-cta del {
+  color: #858b86;
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.retail-hero-cta .btn {
+  font-size: 10px;
+  padding: 11px 17px;
+  gap: 7px;
+}
+.hero-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 27px;
+}
+.hero-pagination button {
+  font-size: 9px;
+  color: #737b77;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+}
+.hero-pagination button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: #eda47d;
+  background: #ffffff80;
+}
+.hero-pagination > span {
+  font-size: 8px;
+  letter-spacing: 0.3px;
+  color: #717871;
+  margin-left: 7px;
+}
+.retail-hero-art {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 47%;
+  height: 100%;
+}
+.retail-hero-art > img {
+  width: 100%;
+  height: 94%;
+  position: absolute;
+  bottom: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(8px 10px 12px #79402c1a);
+}
+.hero-orbit {
+  position: absolute;
+  width: 103%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff8ef66;
+  top: 10%;
+  left: 0;
+  border: 1px solid #ffffff77;
+}
+.hero-curated {
+  position: absolute;
+  top: 44%;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background: #ffffffdb;
+  backdrop-filter: blur(12px);
+  border: 1px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 5px 25px #62412d10;
+  font-size: 8px;
+  transform: rotate(4deg);
+}
+.hero-curated > span {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #fbe5d5;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.hero-curated small {
+  display: block;
+  font-size: 5px;
+  letter-spacing: 0.7px;
+  color: #6c746b;
+  margin-top: 3px;
+}
+.hero-corner-label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 10px 22px;
+  background: var(--orange);
+  color: #191d1b;
+  border-bottom-left-radius: 20px;
+  font-size: 10px;
+  font-weight: 650;
+  z-index: 3;
+}
+.hero-slide-1 {
+  background: linear-gradient(110deg, #f0f2f2, #e0e9f0);
+}
+.hero-slide-2 {
+  background: linear-gradient(110deg, #faf0ec, #ecd7ca);
+}
+.retail-deal {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fbe6d8;
+  position: relative;
+  isolation: isolate;
+}
+.deal-top {
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 47px;
+  padding: 0 18px;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 2;
+}
+.deal-top > svg {
+  color: #ff955c;
+}
+.deal-top a {
+  font-size: 8px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-left: auto;
+  color: #d0d5d0;
+  letter-spacing: 0;
+}
+.deal-copy {
+  padding: 22px 22px 0;
+  position: relative;
+  z-index: 2;
+}
+.deal-copy .retail-kicker {
+  font-size: 7px;
+  letter-spacing: 0.8px;
+}
+.deal-copy h2 {
+  font-size: 22px;
+  max-width: 200px;
+  margin: 6px 0;
+  line-height: 1.2;
+}
+.deal-copy p {
+  max-width: 150px;
+  color: #746c63;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.deal-copy strong {
+  display: block;
+  font-size: 23px;
+  margin-top: 11px;
+  letter-spacing: -0.8px;
+}
+.deal-copy del {
+  font-size: 11px;
+  color: #8b7d72;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.deal-copy > a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  border-radius: 20px;
+  background: #fffaf6;
+  margin-top: 8px;
+  padding: 7px 12px;
+  font-size: 9px;
+}
+.retail-deal > img {
+  position: absolute;
+  height: 230px;
+  bottom: 13px;
+  right: -20px;
+  z-index: 1;
+  object-fit: contain;
+  filter: drop-shadow(5px 10px 10px #74322620);
+}
+.deal-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 31px;
+  background: var(--orange);
+  color: #191d1b;
+  z-index: 2;
+  font-size: 9px;
+  font-weight: 600;
+}
+.retail-promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 20px 0 28px;
+}
+.retail-promo {
+  min-height: 206px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f4f7f8;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.retail-promo > div {
+  position: relative;
+  z-index: 2;
+  padding: 25px 0 23px 24px;
+  width: 64%;
+}
+.retail-promo .retail-kicker {
+  font-size: 6px;
+  letter-spacing: 0.65px;
+}
+.retail-promo h2 {
+  font-size: 21px;
+  margin: 7px 0;
+  max-width: 155px;
+  line-height: 1.2;
+}
+.retail-promo p {
+  font-size: 9px;
+  color: #777b77;
+  max-width: 160px;
+  line-height: 1.6;
+}
+.mini-button {
+  background: var(--ink);
+  color: #fff;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+}
+.retail-promo > img {
+  position: absolute;
+  right: 0;
+  bottom: -28px;
+  height: 225px;
+  width: 45%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform 0.25s;
+  z-index: 1;
+}
+.retail-promo:hover > img {
+  transform: translateY(-4px);
+}
+.promo-1 {
+  background: #fcf3f0;
+}
+.promo-2 {
+  background: #f2f3ed;
+}
+.retail-campaign {
+  background: #252a28;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  min-height: 315px;
+  color: #fff;
+  overflow: hidden;
+}
+.campaign-art {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+}
+.campaign-art > div {
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #727c69, #414d43 65%, #333e36);
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow:
+    0 0 0 28px #ffffff03,
+    0 0 0 60px #ffffff02;
+}
+.campaign-art > img {
+  position: absolute;
+  bottom: -100px;
+  height: 400px;
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(5px 10px 15px #0003);
+}
+.campaign-copy {
+  padding: 34px 40px 32px 0;
+  max-width: 590px;
+}
+.campaign-tags {
+  display: flex;
+  gap: 8px;
+}
+.campaign-tags > span {
+  display: inline-flex;
+  background: #424844;
+  color: #e2e7e2;
+  border-radius: 5px;
+  font-size: 7px;
+  letter-spacing: 0.6px;
+  padding: 5px 8px;
+}
+.campaign-tags > span:first-child {
+  color: #ffa76f;
+  background: #49382b;
+}
+.campaign-copy h2 {
+  color: #fff;
+  font-size: 31px;
+  line-height: 1.2;
+  margin-top: 12px;
+}
+.campaign-copy > p {
+  color: #b9c1ba;
+  max-width: 400px;
+  margin: 12px 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.campaign-details {
+  display: flex;
+  gap: 30px;
+  font-size: 9px;
+  color: #e1e5e0;
+}
+.campaign-details span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.campaign-details svg {
+  color: #ff9859;
+}
+.campaign-copy .btn {
+  margin-top: 19px;
+  font-size: 10px;
+  padding: 11px 16px;
+}
+.retail-products {
+  margin-top: 47px;
+}
+.retail-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.retail-section-heading .retail-kicker {
+  font-size: 8px;
+}
+.retail-section-heading h2 {
+  font-size: 28px;
+  margin: 5px 0 7px;
+}
+.retail-section-heading p {
+  font-size: 11px;
+  color: var(--muted);
+}
+.retail-outline-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #f1cab3;
+  color: var(--accent);
+  border-radius: 30px;
+  padding: 11px 17px;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.retail-outline-link:hover {
+  background: #fff5ed;
+}
+.shoply-categories.retail-product-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  margin: 23px 0 20px;
+  overflow-x: auto;
+}
+.shoply-categories.retail-product-tabs button {
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  min-height: 36px;
+  flex-shrink: 0;
+  color: #737a74;
+  font-size: 10px;
+  white-space: nowrap;
+  background: #fff;
+}
+.shoply-categories.retail-product-tabs button.selected {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.shoply-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.fashion-card.retail-product {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 7px;
+  background: #fff;
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.fashion-card.retail-product:hover {
+  border-color: #d1d6d2;
+  box-shadow: 0 6px 20px #202a2510;
+}
+.retail-product-image {
+  height: 245px;
+  position: relative;
+  border-radius: 10px;
+  background: #f1f3f2;
+  overflow: hidden;
+}
+.retail-product:nth-child(4n + 2) .retail-product-image {
+  background: #f7f1f1;
+}
+.retail-product:nth-child(4n + 3) .retail-product-image {
+  background: #f1f2ef;
+}
+.retail-product:nth-child(4n + 4) .retail-product-image {
+  background: #f4f0eb;
+}
+.retail-product-image > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 14px 10px 0;
+}
+.retail-product-image img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform 0.25s;
+}
+.fashion-card.retail-product:hover img {
+  transform: scale(1.035);
+}
+.retail-product-badge {
+  position: absolute;
+  top: 11px;
+  left: 10px;
+  background: #fff;
+  color: var(--accent);
+  font-size: 8px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.retail-save {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  background: #ffffffcf;
+  backdrop-filter: blur(5px);
+  border-radius: 50%;
+  color: #505851;
+}
+.retail-save.saved,
+.retail-save:hover {
+  color: var(--accent);
+  background: #fff;
+}
+.retail-product-copy {
+  padding: 13px 7px 7px;
+}
+.retail-product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+  color: #747d74;
+  font-size: 8px;
+}
+.retail-product-meta > span:first-child {
+  font-size: 7px;
+  letter-spacing: 0.9px;
+}
+.retail-product-meta > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.retail-product-meta svg {
+  color: #a95b11;
+}
+.retail-product .fashion-product-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  line-height: 1.5;
+  display: block;
+  min-height: 36px;
+  color: var(--ink);
+}
+.retail-product-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 750;
+  color: var(--accent);
+  margin: 3px 0 11px;
+  line-height: 1.5;
+}
+.retail-product-price del {
+  color: #868d87;
+  font-size: 10px;
+  font-weight: 400;
+}
+.retail-product-bottom {
+  display: flex;
+  gap: 8px;
+}
+.retail-product-bottom > button {
+  flex: 1;
+  min-height: 34px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 8px;
+}
+.retail-product-bottom > button:hover {
+  background: #454e47;
+}
+.retail-product-bottom > a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.retail-product-bottom > a:hover {
+  color: var(--accent);
+}
+.retail-member {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #fff1e7;
+  border-radius: 16px;
+  margin: 34px 0;
+  padding: 31px 35px;
+}
+.retail-member h2 {
+  font-size: 25px;
+  margin: 8px 0;
+}
+.retail-member p {
+  font-size: 11px;
+  color: #7b756e;
+}
+.retail-member .btn {
+  font-size: 10px;
+}
+.retail-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 10px 0 38px;
+  gap: 20px;
+}
+.retail-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.retail-benefits > div > svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.retail-benefits strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+}
+.retail-benefits small {
+  display: block;
+  font-size: 9px;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.shoply-footer {
+  background: #252a28;
+  color: #c4cdc6;
+  padding: 43px max(5%, calc((100% - 1280px) / 2)) 0;
+  margin-top: 0;
+  border: 0;
+}
+.shoply-footer .shoply-wordmark {
+  color: #fff;
+  font-size: 35px;
+}
+.shoply-footer .footer-intro > p {
+  font:
+    650 23px/1.4 'Manrope',
+    sans-serif;
+  color: #fff;
+  letter-spacing: -0.6px;
+  margin: 22px 0 10px;
+}
+.shoply-footer .footer-intro em {
+  font-style: normal;
+  color: #ff9c62;
+}
+.shoply-footer .footer-intro > span {
+  font-size: 10px;
+  color: #b4bdb6;
+}
+.shoply-footer h4 {
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
+.shoply-footer-top {
+  padding-bottom: 35px;
+  gap: 50px;
+}
+.shoply-footer-top > div > a:not(.shoply-wordmark) {
+  font-size: 11px;
+  color: #b9c4bc;
+}
+.shoply-footer-top > div > a:hover {
+  color: #ffa06a;
+}
+.shoply-footer .footer-philosophy > p {
+  font-size: 11px;
+  color: #b9c4bc;
+}
+.shoply-footer .editorial-link {
+  color: #fff;
+  border-color: #68736c;
+}
+.shoply-footer-bottom {
+  color: #9ca99f;
+  border-color: #424c45;
+  font-size: 9px;
+  padding: 20px 0;
+}
+.page {
+  max-width: 1280px;
+  padding: 35px 0 60px;
+}
+.page-title,
+.auth h1,
+.detail-copy h1 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+.page-title {
+  font-size: 38px;
+}
+.eyebrow {
+  color: var(--accent);
+}
+.shop-toolbar,
+.filters,
+.summary,
+.checkout-panel,
+.account-panel,
+.order-card,
+.auth-card {
+  border-color: var(--line);
+}
+.filters {
+  background: #fafbfa;
+  border-radius: 12px;
+  padding: 22px;
+}
+.filter-note {
+  color: var(--accent);
+  background: #fff2e9;
+  border-radius: 10px;
+}
+.pagination button.active {
+  background: var(--ink);
+  color: #fff;
+}
+.detail-image {
+  background: #f3f4f2;
+  border-radius: 18px;
+}
+.detail-image > img {
+  max-height: 650px;
+  object-fit: contain;
+}
+.detail-copy .detail-price,
+.price {
+  color: var(--accent);
+}
+.detail-copy h1 {
+  font-size: 37px;
+}
+.collection-tile-image {
+  border-radius: 15px;
+  background: #f1f3f2;
+}
+.collection-tile-copy h3 {
+  font:
+    700 24px/1.2 'Manrope',
+    sans-serif;
+  letter-spacing: -0.7px;
+}
+.shoply-collections-page {
+  gap: 28px;
+}
+.auth-panel h1,
+.summary h2,
+:is(.empty h1, .empty h2),
+.subheading,
+.auth-art h2 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+.auth-art {
+  background-color: #f8e9dc;
+  background-image: linear-gradient(90deg, #f4e3d8eb, #f4e3d800), url('/assets/cream-knit.png');
+}
+.auth-art h2,
+.auth-art .eyebrow,
+.auth-art p {
+  color: var(--ink);
+}
+input,
+select,
+textarea {
+  border-color: #dce1dd;
+  border-radius: 8px;
+  background: #fff;
+}
+.text-link {
+  color: var(--accent);
+  border-color: #e8b699;
+}
+.summary,
+.order-card,
+.stat,
+.table-wrap,
+.payment-option,
+.bordered,
+.category-manage-card,
+.promo-card {
+  background: #fafbfa;
+  border-radius: 12px;
+}
+.summary {
+  background: #f6f7f5;
+}
+.account-tabs button.active {
+  background: var(--ink);
+}
+.pagination button {
+  border-radius: 50%;
+}
+.cart-item img,
+.order-products img {
+  border-radius: 9px;
+  background: #f2f3f1;
+}
+.shoply-footer-top {
+  padding-top: 10px;
+  padding-left: 0;
+  padding-right: 0;
+}
+.benefits {
+  border-color: var(--line);
+}
+
+@media (max-width: 1400px) {
+  .retail-nav,
+  .retail-departments,
+  .retail-home,
+  .page {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+  .retail-header {
+    gap: 30px;
+  }
+  .retail-hero-row {
+    grid-template-columns: minmax(0, 1fr) 265px;
+  }
+  .retail-hero-copy {
+    padding-left: 30px;
+  }
+  .retail-product-image {
+    height: 225px;
+  }
+}
+@media (max-width: 1100px) {
+  .retail-header {
+    gap: 25px;
+  }
+  .retail-account > span {
+    display: none;
+  }
+  .retail-header-actions {
+    gap: 15px;
+  }
+  .retail-nav {
+    gap: 25px;
+  }
+  .retail-nav nav {
+    gap: 23px;
+  }
+  .nav-offer {
+    font-size: 0;
+    gap: 2px;
+  }
+  .nav-offer > svg {
+    width: 18px;
+    height: 18px;
+  }
+  .nav-offer > svg:last-child {
+    display: none;
+  }
+  .retail-hero-row {
+    grid-template-columns: minmax(0, 1fr) 235px;
+    gap: 14px;
+  }
+  .retail-hero-copy {
+    padding: 36px 0 25px 25px;
+    width: 67%;
+  }
+  .retail-hero h1 {
+    font-size: 30px;
+  }
+  .retail-hero-copy > p {
+    max-width: 250px;
+  }
+  .hero-assurances {
+    flex-direction: column;
+    gap: 7px;
+  }
+  .retail-hero-cta {
+    gap: 14px;
+  }
+  .retail-hero-art {
+    width: 48%;
+  }
+  .retail-hero-art > img {
+    height: 82%;
+  }
+  .hero-curated {
+    display: none;
+  }
+  .hero-pagination > span {
+    display: none;
+  }
+  .deal-top {
+    padding: 0 13px;
+    font-size: 8px;
+  }
+  .deal-copy {
+    padding: 22px 18px 0;
+  }
+  .retail-deal > img {
+    height: 210px;
+    right: -25px;
+  }
+  .retail-promo-grid {
+    gap: 14px;
+  }
+  .retail-promo > div {
+    padding-left: 18px;
+  }
+  .retail-promo h2 {
+    font-size: 18px;
+  }
+  .retail-promo p {
+    max-width: 125px;
+    font-size: 8px;
+  }
+  .retail-promo .retail-kicker {
+    font-size: 5px;
+    letter-spacing: 0.3px;
+  }
+  .retail-promo > img {
+    width: 44%;
+    bottom: -8px;
+  }
+  .shoply-product-grid {
+    gap: 14px;
+  }
+  .retail-product-image {
+    height: 190px;
+  }
+  .retail-product-copy {
+    padding: 12px 4px 6px;
+  }
+  .retail-product .fashion-product-name {
+    font-size: 11px;
+  }
+  .retail-benefits {
+    gap: 12px;
+  }
+  .retail-benefits > div {
+    gap: 8px;
+  }
+  .retail-benefits strong {
+    font-size: 9px;
+  }
+  .retail-benefits small {
+    font-size: 8px;
+  }
+}
+@media (max-width: 800px) {
+  .retail-header,
+  .retail-topbar {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  .retail-nav,
+  .retail-departments,
+  .retail-home,
+  .page {
+    margin-left: 4%;
+    margin-right: 4%;
+  }
+  .retail-logo {
+    font-size: 31px;
+  }
+  .retail-header {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    gap: 20px;
+  }
+  .retail-search select {
+    display: none;
+  }
+  .retail-departments {
+    gap: 45px;
+  }
+  .retail-hero-row {
+    grid-template-columns: minmax(0, 1fr) 210px;
+  }
+  .retail-hero {
+    min-height: 400px;
+  }
+  .retail-hero-copy {
+    width: 85%;
+    padding: 32px 0 24px 23px;
+  }
+  .retail-hero-copy > p {
+    max-width: 200px;
+    font-size: 10px;
+  }
+  .retail-hero h1 {
+    font-size: 27px;
+  }
+  .retail-hero-art {
+    width: 47%;
+  }
+  .retail-hero-art > img {
+    height: 62%;
+  }
+  .retail-hero-cta {
+    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 18px;
+  }
+  .retail-hero-cta > strong {
+    font-size: 23px;
+  }
+  .retail-hero-cta del {
+    display: inline;
+    font-size: 10px;
+    margin-left: 7px;
+  }
+  .hero-pagination {
+    margin-top: 17px;
+  }
+  .hero-corner-label {
+    font-size: 8px;
+    padding: 8px 14px;
+  }
+  .deal-copy h2 {
+    font-size: 21px;
+  }
+  .deal-top a {
+    font-size: 0;
+  }
+  .retail-deal > img {
+    height: 215px;
+    bottom: 25px;
+    right: -38px;
+  }
+  .deal-copy p {
+    max-width: 130px;
+  }
+  .retail-promo-grid {
+    gap: 10px;
+  }
+  .retail-promo {
+    min-height: 200px;
+  }
+  .retail-promo > div {
+    width: 79%;
+    padding: 17px 0 18px 15px;
+  }
+  .retail-promo h2 {
+    font-size: 18px;
+    max-width: 120px;
+  }
+  .retail-promo > img {
+    width: 50%;
+    height: 140px;
+    right: -8px;
+    bottom: -10px;
+  }
+  .retail-promo p {
+    max-width: 100px;
+  }
+  .retail-promo .mini-button {
+    position: relative;
+    z-index: 2;
+  }
+  .retail-campaign {
+    grid-template-columns: 38% 62%;
+  }
+  .campaign-copy {
+    padding-right: 25px;
+  }
+  .campaign-copy h2 {
+    font-size: 29px;
+  }
+  .campaign-details {
+    gap: 16px;
+    font-size: 8px;
+  }
+  .shoply-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .retail-product-image {
+    height: 265px;
+  }
+  .retail-product-copy {
+    padding: 15px 9px 9px;
+  }
+  .retail-product .fashion-product-name {
+    font-size: 13px;
+    min-height: 24px;
+  }
+  .retail-product-bottom > button {
+    min-height: 38px;
+    font-size: 11px;
+  }
+  .retail-product-bottom > a {
+    height: 38px;
+    width: 38px;
+  }
+  .retail-product-meta {
+    font-size: 9px;
+  }
+  .retail-product-meta > span:first-child {
+    font-size: 8px;
+  }
+  .retail-product-badge {
+    font-size: 9px;
+  }
+  .retail-member {
+    padding: 26px;
+  }
+  .retail-member h2 {
+    font-size: 23px;
+  }
+  .retail-benefits {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 5px 0 35px;
+  }
+  .retail-benefits strong {
+    font-size: 11px;
+  }
+  .retail-benefits small {
+    font-size: 9px;
+  }
+  .shoply-footer {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  .shoply-footer-top {
+    gap: 32px;
+  }
+  .page-title {
+    font-size: 32px;
+  }
+  .page {
+    padding-top: 25px;
+  }
+  .product-grid .retail-product-image {
+    height: 230px;
+  }
+}
+@media (max-width: 600px) {
+  .retail-topbar {
+    justify-content: center;
+    min-height: 29px;
+    font-size: 9px;
+  }
+  .retail-topbar > div:first-child {
+    gap: 10px;
+  }
+  .retail-topbar > div:last-child {
+    display: none;
+  }
+  .retail-topbar .topbar-separator {
+    margin: 0 0;
+  }
+  .retail-header {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .retail-logo {
+    font-size: 32px;
+  }
+  .retail-logo > span:first-child {
+    margin-right: 3px;
+    width: 29px;
+  }
+  .retail-header-actions {
+    margin-left: auto;
+    gap: 14px;
+  }
+  .retail-header-actions .retail-icon {
+    display: none;
+  }
+  .retail-account,
+  .retail-cart {
+    min-width: 25px;
+    min-height: 34px;
+  }
+  .retail-menu {
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    min-height: 36px;
+  }
+  .retail-menu > svg {
+    width: 21px;
+  }
+  .retail-search {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .retail-search input {
+    font-size: 11px;
+    padding-left: 13px;
+  }
+  .retail-search select {
+    display: block;
+    width: 102px;
+    font-size: 9px;
+    padding-left: 7px;
+  }
+  .retail-search button {
+    width: 32px;
+    height: 32px;
+  }
+  .retail-search button > svg {
+    width: 17px;
+  }
+  .retail-nav {
+    padding-bottom: 12px;
+    gap: 12px;
+  }
+  .all-departments {
+    font-size: 10px;
+    padding: 9px 12px;
+    gap: 7px;
+  }
+  .all-departments > svg:last-child {
+    margin-left: 3px;
+  }
+  .nav-offer {
+    font-size: 8px;
+    gap: 4px;
+  }
+  .nav-offer > svg {
+    width: 12px;
+  }
+  .retail-nav nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    z-index: 10;
+    background: #fff;
+    box-shadow: 0 10px 22px #202a2510;
+  }
+  .retail-nav nav.open {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+  .retail-nav nav > a {
+    font-size: 12px;
+    min-height: 40px;
+  }
+  .retail-departments {
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 0 16px;
+  }
+  .retail-departments > a {
+    min-width: 36px;
+    font-size: 8px;
+  }
+  .department-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .department-icon svg {
+    width: 19px;
+  }
+  .retail-hero-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .retail-hero {
+    min-height: 405px;
+    border-radius: 16px;
+  }
+  .retail-hero-copy {
+    padding: 32px 0 23px 23px;
+    width: 87%;
+  }
+  .retail-hero h1 {
+    font-size: 28px;
+    margin: 17px 0 13px;
+    line-height: 1.18;
+  }
+  .retail-hero-copy > p {
+    max-width: 215px;
+    font-size: 10px;
+  }
+  .retail-hero-copy .retail-kicker {
+    font-size: 7px;
+    letter-spacing: 0.9px;
+  }
+  .hero-assurances {
+    margin-top: 16px;
+    font-size: 8px;
+  }
+  .hero-assurances svg {
+    width: 12px;
+  }
+  .retail-hero-cta {
+    margin-top: 19px;
+    gap: 13px;
+  }
+  .retail-hero-cta .btn {
+    min-height: 38px;
+    font-size: 9px;
+    padding: 10px 14px;
+  }
+  .retail-hero-art {
+    width: 51%;
+  }
+  .retail-hero-art > img {
+    height: 61%;
+    right: -8px;
+  }
+  .hero-orbit {
+    top: auto;
+    bottom: 12px;
+    left: -3%;
+    width: 110%;
+  }
+  .hero-pagination {
+    gap: 5px;
+    margin-top: 16px;
+  }
+  .hero-pagination button {
+    width: 31px;
+    height: 31px;
+  }
+  .retail-deal {
+    min-height: 274px;
+    border-radius: 16px;
+  }
+  .deal-top {
+    height: 39px;
+    padding: 0 19px;
+  }
+  .deal-top a {
+    font-size: 8px;
+  }
+  .deal-copy {
+    width: 67%;
+    padding: 19px 21px 44px;
+  }
+  .deal-copy h2 {
+    font-size: 22px;
+    max-width: 170px;
+  }
+  .deal-copy p {
+    max-width: 135px;
+  }
+  .deal-copy strong {
+    font-size: 22px;
+    margin-top: 8px;
+  }
+  .retail-deal > img {
+    height: 223px;
+    right: -7px;
+    bottom: 12px;
+  }
+  .deal-bottom {
+    height: 29px;
+  }
+  .retail-promo-grid {
+    margin: 16px 0 22px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    gap: 12px;
+  }
+  .retail-promo {
+    flex: 0 0 84%;
+    min-height: 190px;
+    scroll-snap-align: start;
+  }
+  .retail-promo > div {
+    padding: 22px 0 22px 22px;
+    width: 65%;
+  }
+  .retail-promo h2 {
+    font-size: 20px;
+    max-width: 145px;
+  }
+  .retail-promo .retail-kicker {
+    font-size: 6px;
+    letter-spacing: 0.6px;
+  }
+  .retail-promo p {
+    max-width: 145px;
+    font-size: 9px;
+  }
+  .retail-promo > img {
+    width: 45%;
+    height: 200px;
+    right: -3px;
+    bottom: -27px;
+  }
+  .mini-button {
+    font-size: 9px;
+    padding: 8px 12px;
+  }
+  .retail-campaign {
+    grid-template-columns: 27% 73%;
+    min-height: 320px;
+    border-radius: 16px;
+  }
+  .campaign-art {
+    overflow: visible;
+  }
+  .campaign-art > img {
+    width: 190px;
+    max-width: none;
+    height: 270px;
+    left: -45px;
+    bottom: -43px;
+  }
+  .campaign-art > div {
+    height: 180px;
+    width: 180px;
+    bottom: -30px;
+    left: -10%;
+  }
+  .campaign-copy {
+    position: relative;
+    z-index: 1;
+    padding: 26px 17px 26px 4px;
+  }
+  .campaign-tags {
+    gap: 4px;
+  }
+  .campaign-tags > span {
+    font-size: 5px;
+    padding: 4px 6px;
+    letter-spacing: 0.4px;
+  }
+  .campaign-copy h2 {
+    font-size: 25px;
+    margin-top: 13px;
+  }
+  .campaign-copy > p {
+    font-size: 10px;
+    line-height: 1.7;
+    margin: 11px 0 12px;
+  }
+  .campaign-details {
+    flex-direction: column;
+    gap: 7px;
+    font-size: 8px;
+  }
+  .campaign-copy .btn {
+    font-size: 9px;
+    padding: 11px 13px;
+    margin-top: 17px;
+    gap: 5px;
+  }
+  .retail-products {
+    margin-top: 31px;
+  }
+  .retail-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .retail-section-heading .retail-kicker {
+    font-size: 6px;
+    letter-spacing: 0.7px;
+  }
+  .retail-section-heading h2 {
+    font-size: 24px;
+    margin-top: 6px;
+  }
+  .retail-section-heading p {
+    font-size: 10px;
+    max-width: 220px;
+  }
+  .retail-outline-link {
+    font-size: 8px;
+    padding: 8px 10px;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .retail-outline-link > svg {
+    width: 12px;
+  }
+  .shoply-categories.retail-product-tabs {
+    gap: 6px;
+    margin: 18px 0 15px;
+    padding-bottom: 3px;
+  }
+  .shoply-categories.retail-product-tabs button {
+    font-size: 9px;
+    padding: 7px 12px;
+    min-height: 34px;
+  }
+  .shoply-product-grid {
+    gap: 12px;
+  }
+  .fashion-card.retail-product {
+    border-radius: 12px;
+    padding: 5px;
+  }
+  .retail-product-image,
+  .product-grid .retail-product-image {
+    height: 183px;
+    border-radius: 8px;
+  }
+  .retail-product-image > a {
+    padding: 15px 3px 0;
+  }
+  .retail-product-badge {
+    font-size: 7px;
+    padding: 4px 5px;
+    top: 7px;
+    left: 6px;
+  }
+  .retail-save {
+    width: 29px;
+    height: 29px;
+    top: 4px;
+    right: 4px;
+  }
+  .retail-save svg {
+    width: 14px;
+  }
+  .retail-product-copy {
+    padding: 11px 4px 5px;
+  }
+  .retail-product-meta {
+    font-size: 7px;
+    gap: 3px;
+    margin-bottom: 6px;
+  }
+  .retail-product-meta > span:first-child {
+    font-size: 6px;
+    letter-spacing: 0.6px;
+  }
+  .retail-product .fashion-product-name {
+    font-size: 11px;
+    min-height: 34px;
+  }
+  .retail-product-price {
+    font-size: 17px;
+    gap: 6px;
+    margin: 4px 0 10px;
+  }
+  .retail-product-price del {
+    font-size: 8px;
+  }
+  .retail-product-bottom {
+    gap: 4px;
+  }
+  .retail-product-bottom > button {
+    min-height: 34px;
+    font-size: 8px;
+    gap: 4px;
+    padding: 5px;
+  }
+  .retail-product-bottom > button > svg {
+    width: 12px;
+  }
+  .retail-product-bottom > a {
+    width: 28px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 0;
+  }
+  .retail-member {
+    margin: 26px 0;
+    padding: 23px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .retail-member h2 {
+    font-size: 24px;
+  }
+  .retail-member p {
+    font-size: 10px;
+  }
+  .retail-member .retail-kicker {
+    font-size: 7px;
+  }
+  .retail-member .btn {
+    font-size: 9px;
+  }
+  .retail-benefits {
+    gap: 22px 12px;
+    padding-bottom: 30px;
+  }
+  .retail-benefits > div {
+    gap: 8px;
+  }
+  .retail-benefits svg {
+    width: 21px;
+  }
+  .retail-benefits strong {
+    font-size: 9px;
+  }
+  .retail-benefits small {
+    font-size: 7px;
+  }
+  .shoply-footer {
+    padding-top: 30px;
+  }
+  .shoply-footer-top {
+    gap: 30px 20px;
+  }
+  .shoply-footer .footer-intro {
+    grid-column: 1 / -1;
+  }
+  .shoply-footer .footer-intro > p {
+    font-size: 23px;
+    margin: 16px 0 8px;
+  }
+  .shoply-footer-top > div > a:not(.shoply-wordmark) {
+    font-size: 11px;
+  }
+  .shoply-footer .footer-philosophy {
+    grid-column: 1 / -1;
+  }
+  .shoply-footer-bottom {
+    font-size: 8px;
+    gap: 10px;
+    padding: 17px 0;
+  }
+  .page-title,
+  .auth h1,
+  .detail-copy h1 {
+    font-size: 29px;
+  }
+  .page {
+    padding-top: 23px;
+    padding-bottom: 35px;
+  }
+  .filters {
+    padding: 18px;
+  }
+  .collection-tile-copy h3 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 360px) {
+  .nav-offer {
+    font-size: 7px;
+  }
+  .retail-topbar {
+    font-size: 8px;
+  }
+  .retail-hero h1 {
+    font-size: 25px;
+  }
+  .retail-hero-art {
+    width: 48%;
+  }
+  .retail-search select {
+    width: 93px;
+  }
+  .retail-product-image,
+  .product-grid .retail-product-image {
+    height: 165px;
+  }
+  .retail-product-price {
+    font-size: 16px;
+  }
+  .campaign-copy h2 {
+    font-size: 22px;
+  }
+  .retail-section-heading h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 600px) {
+  .retail-product-bottom > button {
+    min-height: 40px;
+    font-size: 10px;
+  }
+  .retail-product-bottom > a {
+    width: 26px;
+    height: 40px;
+  }
+  .retail-save {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .hero-pagination button {
+    width: 36px;
+    height: 36px;
+  }
+  .retail-product-image > a {
+    padding-top: 24px;
+  }
+  .retail-product-meta {
+    font-size: 8px;
+  }
+  .retail-product-meta > span:first-child {
+    font-size: 7px;
+  }
+  .retail-product-price del {
+    font-size: 9px;
+  }
+  .retail-product-badge {
+    top: 9px;
+  }
+  .retail-section-heading {
+    flex-wrap: wrap;
+  }
+  .retail-section-heading > div {
+    flex: 1;
+    min-width: 210px;
+  }
+  .retail-section-heading .retail-outline-link {
+    min-height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

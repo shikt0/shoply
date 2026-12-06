@@ -65,11 +65,11 @@ export function Auth() {
     <main className="auth-page">
       <div className="auth-art">
         <span className="eyebrow">A LITTLE MORE YOU.</span>
-        <h1>
+        <h2>
           Good things
           <br />
           start here.
-        </h1>
+        </h2>
         <p>Your everyday favorites, all in one place.</p>
       </div>
       <div className="auth-panel">
@@ -111,9 +111,31 @@ export function Auth() {
   );
 }
 export function Cart() {
-  const { cart, setCart } = useStore();
-  const [coupon, setCoupon] = useState(''),
-    [applied, setApplied] = useState('');
+  const { cart, setCart, coupon: applied, setCoupon: setApplied } = useStore();
+  const [coupon, setCoupon] = useState(applied);
+  const ids = JSON.stringify(cart.map((i) => i._id));
+  const {
+    data: stock,
+    loading: stockLoading,
+    error: stockError,
+    reload: reloadStock,
+  } = useLoad(
+    async () =>
+      Object.fromEntries(
+        await Promise.all(
+          JSON.parse(ids).map(async (id) => {
+            try {
+              const product = await api('/products/' + id);
+              return [id, Math.min(20, product.inventory)];
+            } catch (e) {
+              if (e.status === 404) return [id, 0];
+              throw e;
+            }
+          }),
+        ),
+      ),
+    [ids],
+  );
   const key = JSON.stringify(cart.map((i) => ({ product: i._id, quantity: i.quantity })));
   const {
     data: quote,
@@ -127,10 +149,16 @@ export function Cart() {
         : Promise.resolve(null),
     [key, applied],
   );
+  const refresh = () => {
+    reloadStock();
+    reload();
+  };
+  const validStock = !!stock && cart.every((i) => i.quantity <= stock[i._id]);
   if (!cart.length)
     return (
       <main className="page">
         <Empty
+          heading="h1"
           title="Your cart has room for good things."
           text="Start with something you'll love every day."
         />
@@ -161,6 +189,7 @@ export function Cart() {
                   <select
                     aria-label={`Quantity for ${i.name}`}
                     value={i.quantity}
+                    disabled={stockLoading || !!stockError || !stock?.[i._id]}
                     onChange={(e) =>
                       setCart((items) =>
                         items.map((p) =>
@@ -169,11 +198,25 @@ export function Cart() {
                       )
                     }
                   >
-                    {Array.from({ length: 20 }, (_, n) => (
-                      <option key={n}>{n + 1}</option>
+                    {i.quantity > (stock?.[i._id] ?? i.quantity) && (
+                      <option value={i.quantity} disabled>
+                        {i.quantity} (unavailable)
+                      </option>
+                    )}
+                    {Array.from({ length: stock?.[i._id] ?? i.quantity }, (_, n) => (
+                      <option key={n} value={n + 1}>
+                        {n + 1}
+                      </option>
                     ))}
                   </select>
                 </label>
+                {stock && i.quantity > stock[i._id] && (
+                  <p role="alert">
+                    {stock[i._id]
+                      ? 'Only ' + stock[i._id] + ' available. Reduce quantity.'
+                      : 'This product is unavailable. Remove it to continue.'}
+                  </p>
+                )}
               </div>
               <button
                 className="icon-button"
@@ -187,10 +230,12 @@ export function Cart() {
         </section>
         <aside className="summary">
           <h2>The little details.</h2>
-          {loading ? (
+          {stockLoading || loading ? (
             <p role="status">Calculating your total…</p>
           ) : error ? (
-            <ErrorState error={error} retry={reload} />
+            <ErrorState error={stockError || error} retry={refresh} />
+          ) : stockError ? (
+            <ErrorState error={stockError} retry={refresh} />
           ) : (
             quote && <Totals quote={quote} />
           )}
@@ -198,13 +243,14 @@ export function Cart() {
             className="coupon-form"
             onSubmit={(e) => {
               e.preventDefault();
-              setApplied(coupon);
+              setApplied(coupon.trim().toUpperCase());
             }}
           >
             <input
               aria-label="Promo code"
               placeholder="A little promo code?"
               value={coupon}
+              maxLength={24}
               onChange={(e) => setCoupon(e.target.value)}
             />
             <button className="btn small">Apply</button>
@@ -221,7 +267,7 @@ export function Cart() {
             </button>
           )}
           <p className="muted small-copy">Free shipping on orders of $100 or more.</p>
-          {quote && !loading && !error && (
+          {quote && !loading && !error && !stockError && validStock && (
             <Link className="btn full" to="/checkout" state={{ coupon: applied }}>
               Continue to checkout <ArrowRight size={18} />
             </Link>
@@ -259,14 +305,60 @@ export function Totals({ quote }) {
   );
 }
 export function Checkout() {
-  const { cart, setCart, user } = useStore();
+  const { cart, setCart, user, coupon: savedCoupon, setCoupon } = useStore();
   const location = useLocation(),
     navigate = useNavigate();
   const [busy, setBusy] = useState(false);
-  const requestKey = useRef(crypto.randomUUID());
+  const submitting = useRef(false);
   const completedOrder = useRef(null);
   const items = cart.map((i) => ({ product: i._id, quantity: i.quantity }));
-  const coupon = location.state?.coupon || '';
+  const coupon = location.state?.coupon ?? savedCoupon;
+  const signature = JSON.stringify([items.map((i) => [i.product, i.quantity]).sort(), coupon]);
+  const storageKey = 'shoply-pending-order-v1:' + user._id;
+  const [pending, setPending] = useState(() => {
+    try {
+      const record = JSON.parse(localStorage.getItem(storageKey));
+      return record?.signature === signature && typeof record.key === 'string' ? record : null;
+    } catch {
+      return null;
+    }
+  });
+  const activePending = pending?.signature === signature ? pending : null;
+  const clearPending = () => {
+    setPending(null);
+    try {
+      localStorage.removeItem(storageKey);
+    } catch {
+      /* Storage may be unavailable. */
+    }
+  };
+  const finishOrder = (order) => {
+    completedOrder.current = order._id;
+    setCoupon('');
+    setCart([]);
+    try {
+      localStorage.removeItem('shoply-cart-v1');
+      localStorage.removeItem('shoply-coupon-v1');
+    } catch {
+      /* Storage may be unavailable. */
+    }
+    clearPending();
+    toast.success('Your order is placed');
+    navigate('/account?order=' + order._id, { replace: true });
+  };
+  useEffect(() => {
+    if (!activePending || submitting.current) return;
+    let active = true;
+    api('/orders')
+      .then((orders) => {
+        const order = orders.find((o) => o.requestKey === activePending.key);
+        if (active && order && !submitting.current) finishOrder(order);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [activePending?.key]);
   const {
     data: quote,
     loading,
@@ -284,7 +376,16 @@ export function Checkout() {
   if (!cart.length) return <Navigate to="/cart" replace />;
   const submit = async (e) => {
     e.preventDefault();
+    if (submitting.current || loading || (error && !activePending)) return;
+    submitting.current = true;
     setBusy(true);
+    const record = activePending || { signature, key: crypto.randomUUID() };
+    setPending(record);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(record));
+    } catch {
+      /* Retry remains safe within this page. */
+    }
     try {
       const order = await api('/orders', {
         method: 'POST',
@@ -293,17 +394,16 @@ export function Checkout() {
           coupon,
           shipping: Object.fromEntries(new FormData(e.target)),
           paymentMethod: 'cod',
-          requestKey: requestKey.current,
+          requestKey: record.key,
         },
       });
-      completedOrder.current = order._id;
-      setCart([]);
-      toast.success('Your order is placed');
-      navigate(`/account?order=${order._id}`);
+      finishOrder(order);
     } catch (e) {
+      if (e.status >= 400 && e.status < 500 && ![401, 408, 429].includes(e.status)) clearPending();
       toast.error(e.message);
       reload();
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   };
@@ -378,7 +478,16 @@ export function Checkout() {
           ) : (
             quote && <Totals quote={quote} />
           )}
-          <button className="btn full" form="checkout" disabled={busy || loading || !!error}>
+          {activePending && (
+            <p role="status">
+              If your last attempt was interrupted, retrying will not create a second order.
+            </p>
+          )}
+          <button
+            className="btn full"
+            form="checkout"
+            disabled={busy || loading || (!!error && !activePending)}
+          >
             {busy ? 'Placing your order…' : 'Place order'}
             <ArrowRight size={18} />
           </button>

@@ -8,11 +8,30 @@ import { Home, Shop, Collections, ProductDetail, Wishlist, Info } from './catalo
 import { Auth, Cart, Checkout, Account, RequireAuth } from './commerce';
 import './styles.css';
 import './shoply.css';
+import './retail.css';
 const Admin = lazy(() => import('./admin'));
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    const titles = {
+      '/': 'Your next favorites',
+      '/shop': 'Shop',
+      '/collections': 'Collections',
+      '/wishlist': 'Wishlist',
+      '/login': 'Sign in',
+      '/cart': 'Cart',
+      '/checkout': 'Checkout',
+      '/account': 'My account',
+      '/admin': 'Admin dashboard',
+      '/about': 'About',
+      '/help': 'Help and support',
+      '/privacy': 'Privacy and terms',
+      '/journal': 'Journal',
+    };
+    document.title =
+      (titles[pathname] ||
+        (pathname.startsWith('/product/') ? 'Product details' : 'Page not found')) + ' | Shoply';
   }, [pathname]);
   return null;
 }
@@ -93,6 +112,7 @@ function App() {
                   element={
                     <main className="page">
                       <Empty
+                        heading="h1"
                         title="This page took a little detour."
                         link="/"
                         action="Back to home"
@@ -108,7 +128,7 @@ function App() {
             position="bottom-center"
             toastOptions={{
               style: {
-                background: '#30352e',
+                background: '#252a28',
                 color: '#fff',
                 borderRadius: '8px',
                 fontSize: '14px',

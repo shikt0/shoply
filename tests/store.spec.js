@@ -10,7 +10,7 @@ test('desktop storefront and mobile layout', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Everyday, exceptional.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Next-level style/ })).toBeVisible();
   await expect(page.locator('.fashion-card')).toHaveCount(8);
   await page.screenshot({ path: 'docs/home-desktop.png', fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -58,6 +58,39 @@ test('search, wishlist, cart, checkout, and order history', async ({ page }) => 
   await expect(page).toHaveURL(/account\?order=/);
   await expect(page.locator('.status').first()).toContainText('Placed');
   await page.screenshot({ path: 'docs/orders-desktop.png', fullPage: true });
+});
+
+test('fashion promotions, featured looks, and header search connect to the catalog', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('.fashion-card')).toHaveCount(8);
+  await page.getByRole('button', { name: 'Show Classic Denim Jacket' }).click();
+  await expect(page.getByRole('heading', { name: /Everyday denim/ })).toBeVisible();
+  await page.getByRole('link', { name: 'Shop this look' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Classic Denim Jacket', exact: true }),
+  ).toBeVisible();
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Show Midnight Off-Shoulder Dress' }).click();
+  await expect(page.getByRole('heading', { name: /Your signature look/ })).toBeVisible();
+  await page.getByRole('link', { name: 'Shop this look' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Midnight Off-Shoulder Dress', exact: true }),
+  ).toBeVisible();
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Dresses', exact: true }).click();
+  await expect(page.locator('.fashion-card')).toHaveCount(2);
+  await page.getByRole('button', { name: 'All styles', exact: true }).click();
+  await expect(page.locator('.fashion-card')).toHaveCount(8);
+  await page.getByRole('link', { name: /THE EVERYDAY ESSENTIAL/ }).click();
+  await expect(page.locator('.fashion-card')).toHaveCount(2);
+  await expect(page.getByRole('combobox', { name: 'Collection', exact: true })).toHaveValue(/.+/);
+  await page.getByRole('textbox', { name: 'Search the store' }).fill('Burgundy');
+  await page.getByLabel('Search category', { exact: true }).selectOption({ label: 'Coats' });
+  await page.getByRole('button', { name: 'Search store', exact: true }).click();
+  await expect(page.locator('.fashion-card')).toHaveCount(1);
+  await expect(page.locator('.fashion-product-name')).toHaveText('Burgundy Belted Coat');
 });
 test('admin dashboard, product editor, category and promotion creation', async ({ page }) => {
   const suffix = Date.now();

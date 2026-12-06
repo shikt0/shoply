@@ -11,11 +11,15 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   ShoppingCart,
+  Zap,
+  Check,
+  PackageCheck,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { api, money } from './api';
 import { useLoad } from './hooks';
 import { useStore } from './store';
+import { departments } from './site';
 import { ProductGrid, FashionCard, Loading, ErrorState, Empty, Benefits } from './components';
 const fashionCategories = {
   Dresses: 'black-dress',
@@ -27,11 +31,12 @@ const fashionCategories = {
 };
 export function Home() {
   const [selected, setSelected] = useState('All');
+  const [slide, setSlide] = useState(0);
   const { data, loading, error, reload } = useLoad(() =>
     Promise.all([api('/products?collection=fashion&limit=24'), api('/categories')]),
   );
-  const allProducts = data?.[0].products || [];
-  const products = allProducts
+  const all = data?.[0].products || [];
+  const products = all
     .filter((p) => selected === 'All' || p.category.name === selected)
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .slice(0, 8);
@@ -39,134 +44,212 @@ export function Home() {
     const c = data?.[1].find((c) => c.name === name);
     return c ? `/shop?category=${c._id}` : '/shop';
   };
-  const heroProduct = allProducts.find((p) => p.name === 'Midnight Off-Shoulder Dress');
+  const slides = [
+    [
+      'Scarlet Statement Jacket',
+      'fashion-hero',
+      'Next-level style.',
+      'All-day confidence.',
+      'Standout layers and everyday favorites. Find the pieces that make getting dressed feel like you.',
+    ],
+    [
+      'Classic Denim Jacket',
+      'denim-jacket',
+      'Everyday denim.',
+      'Anything but ordinary.',
+      'One great layer. Endless possibilities. Give your daily rotation a fresh perspective.',
+    ],
+    [
+      'Midnight Off-Shoulder Dress',
+      'black-dress',
+      'Your moment.',
+      'Your signature look.',
+      'From dinner plans to just because. Discover a little something worth dressing up for.',
+    ],
+  ];
+  const [name, asset, title, subtitle, copy] = slides[slide];
+  const hero = all.find((p) => p.name === name);
+  const deal = all.find((p) => p.name === 'Burgundy Belted Coat');
   return (
-    <main className="shoply-home">
-      <section className="editorial-hero">
-        <div className="editorial-hero-copy">
-          <p className="overline">
-            <span /> THE EVERYDAY EDIT — VOL. 01
-          </p>
-          <h1>
-            Everyday,
-            <br />
-            <em>exceptional.</em>
-          </h1>
-          <p className="hero-description">
-            An intentional edit of effortless pieces.
-            <br /> For the everyday, and everything in between.
-          </p>
-          <div className="hero-links">
-            <Link to="/shop" className="btn">
-              Discover the collection <ArrowUpRight size={18} />
-            </Link>
-            <Link to="/collections" className="editorial-link">
-              Find your style <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="hero-footnote">
-            <span>LESS, BUT BETTER.</span>
-            <p>Pieces to make your own.</p>
-          </div>
-        </div>
-        <div className="editorial-hero-photo">
-          <span className="photo-edition">THE SHOPLY EDIT / 2026</span>
-          <span className="hero-monogram" aria-hidden="true">
-            S
-          </span>
-          <img
-            src="/assets/black-dress.png"
-            alt="The midnight edit: a black off-shoulder dress"
-            fetchPriority="high"
-          />
-          <Link to={heroProduct ? `/product/${heroProduct._id}` : '/shop'} className="hero-caption">
-            <span>
-              <small>IN THE SPOTLIGHT</small>The midnight dress
+    <main className="retail-home">
+      <section className="retail-hero-row">
+        <div className={`retail-hero hero-slide-${slide}`}>
+          <div className="retail-hero-copy">
+            <span className="retail-kicker">
+              <span /> THE NEW SEASON EDIT
             </span>
-            <ArrowUpRight size={24} />
-          </Link>
-          <span className="photo-index">THE MIDNIGHT EDIT</span>
-        </div>
-      </section>
-      <div className="service-line">
-        <span>
-          <Truck size={17} strokeWidth={1.3} /> Complimentary shipping over $100
-        </span>
-        <span>
-          <ShieldCheck size={17} strokeWidth={1.3} /> Cash on delivery
-        </span>
-        <Link to="/account">
-          <Heart size={17} strokeWidth={1.3} /> Your favorites, all in one place{' '}
-          <ArrowUpRight size={13} />
-        </Link>
-      </div>
-      <section className="collection-edit" aria-labelledby="collections-heading">
-        <div className="section-heading">
-          <div>
-            <p className="overline">A DIFFERENT MOOD. STILL YOU.</p>
-            <h2 id="collections-heading">
-              Meet your next <em>favorite.</em>
-            </h2>
+            <h1>
+              <span>{title}</span>
+              <br />
+              {subtitle}
+            </h1>
+            <p>{copy}</p>
+            <div className="hero-assurances">
+              <span>
+                <Truck size={15} /> Free shipping $100+
+              </span>
+              <span>
+                <ShieldCheck size={15} /> Pay on delivery
+              </span>
+            </div>
+            <div className="retail-hero-cta">
+              {hero && (
+                <strong>
+                  {money(hero.price)}
+                  {hero.compareAt > hero.price && <del>{money(hero.compareAt)}</del>}
+                </strong>
+              )}
+              <Link className="btn" to={hero ? `/product/${hero._id}` : '/shop'}>
+                Shop this look <ArrowUpRight size={15} />
+              </Link>
+            </div>
+            <div className="hero-pagination" role="group" aria-label="Featured looks">
+              {slides.map((s, i) => (
+                <button
+                  key={s[0]}
+                  aria-label={`Show ${s[0]}`}
+                  aria-pressed={slide === i}
+                  onClick={() => setSlide(i)}
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </button>
+              ))}
+              <span>A new mood. Still you.</span>
+            </div>
           </div>
-          <Link to="/collections" className="editorial-link">
-            Explore collections <ArrowUpRight size={16} />
-          </Link>
+          <div className="retail-hero-art">
+            <div className="hero-orbit" />
+            <img key={asset} src={`/assets/${asset}.png`} alt={name} fetchPriority="high" />
+            <div className="hero-curated">
+              <span>
+                <Check size={14} />
+              </span>
+              <div>
+                Made for your rotation<small>THE SHOPLY SELECTION</small>
+              </div>
+            </div>
+          </div>
+          <span className="hero-corner-label">New arrivals</span>
         </div>
-        <div className="collection-edit-grid">
-          {[
-            [
-              '01',
-              'The quiet statement',
-              'Dresses',
-              'black-dress',
-              'A little occasion. A lot of you.',
-            ],
-            ['02', 'Off-duty, on point', 'Denim', 'denim-jacket', 'Your everyday, reimagined.'],
-            [
-              '03',
-              'Layers to live in',
-              'Coats',
-              'burgundy-coat',
-              'Make an entrance. Stay yourself.',
-            ],
-          ].map(([n, title, cat, asset, description]) => (
-            <Link className={`collection-tile tile-${n}`} key={n} to={categoryHref(cat)}>
-              <div className="collection-tile-image">
-                <span>{n} / THE EDIT</span>
-                <img src={`/assets/${asset}.png`} alt={title} loading="lazy" />
-                <span className="collection-arrow">
-                  <ArrowUpRight size={24} />
-                </span>
-              </div>
-              <div className="collection-tile-copy">
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
+        <aside className="retail-deal">
+          <div className="deal-top">
+            <Zap size={16} />
+            <span>THE WEEKLY PICK</span>
+            <Link to="/shop?deals=true">
+              View deals <ArrowUpRight size={12} />
             </Link>
-          ))}
-        </div>
-      </section>
-      <section className="shoply-arrivals" aria-labelledby="arrivals-heading">
-        <div className="section-heading">
-          <div>
-            <p className="overline">WORTH MAKING ROOM FOR</p>
-            <h2 id="arrivals-heading">
-              The current <em>favorites.</em>
-            </h2>
           </div>
-          <Link to="/shop" className="editorial-link">
-            Shop the full edit <ArrowUpRight size={16} />
+          <div className="deal-copy">
+            <span className="retail-kicker">A LAYER TO LOVE</span>
+            <h2>Burgundy Belted Coat</h2>
+            <p>Big on presence. Easy on your budget.</p>
+            {deal && (
+              <strong>
+                {money(deal.price)}{' '}
+                {deal.compareAt > deal.price && <del>{money(deal.compareAt)}</del>}
+              </strong>
+            )}
+            <Link to={deal ? `/product/${deal._id}` : '/shop'}>
+              Discover it <ArrowRight size={13} />
+            </Link>
+          </div>
+          <img src="/assets/burgundy-coat.png" alt="Burgundy belted coat" />
+          <div className="deal-bottom">
+            {deal?.compareAt > deal?.price
+              ? `Save ${Math.round((1 - deal.price / deal.compareAt) * 100)}% on this favorite`
+              : 'Find your next favorite'}{' '}
+            <ArrowUpRight size={14} />
+          </div>
+        </aside>
+      </section>
+      <section className="retail-promo-grid" aria-label="Featured collections">
+        {[
+          [
+            'THE EVERYDAY ESSENTIAL',
+            'The denim edit',
+            'A classic you can make your own.',
+            'Denim',
+            'denim-jacket',
+          ],
+          [
+            'YOUR NEXT OCCASION',
+            'Dressed for you',
+            'From little plans to big moments.',
+            'Dresses',
+            'pink-skirt',
+          ],
+          [
+            'SOFT LAYERS, STRONG STYLE',
+            'The comfort collection',
+            'Good days start with a great layer.',
+            'Jackets',
+            'cream-knit',
+          ],
+        ].map(([tag, title, copy, category, img], i) => (
+          <Link className={`retail-promo promo-${i}`} key={title} to={categoryHref(category)}>
+            <div>
+              <span className="retail-kicker">{tag}</span>
+              <h2>{title}</h2>
+              <p>{copy}</p>
+              <span className="mini-button">
+                Shop now <ArrowUpRight size={12} />
+              </span>
+            </div>
+            <img src={`/assets/${img}.png`} alt={category} loading="lazy" />
+          </Link>
+        ))}
+      </section>
+      <section className="retail-campaign">
+        <div className="campaign-art">
+          <div />
+          <img src="/assets/cream-knit.png" alt="Cream knit with black hat" loading="lazy" />
+        </div>
+        <div className="campaign-copy">
+          <div className="campaign-tags">
+            <span>THE SOFTER SIDE</span>
+            <span>EVERYDAY FAVORITES</span>
+          </div>
+          <h2>
+            A little comfort.
+            <br />A lot of character.
+          </h2>
+          <p>
+            Considered layers, easy silhouettes, and those finishing touches that make an outfit
+            yours.
+          </p>
+          <div className="campaign-details">
+            <span>
+              <Check size={13} /> Effortless layering
+            </span>
+            <span>
+              <Check size={13} /> Your everyday rotation
+            </span>
+          </div>
+          <Link to={categoryHref('Jackets')} className="btn accent">
+            Explore the collection <ArrowUpRight size={15} />
           </Link>
         </div>
-        <div className="shoply-categories" aria-label="Product categories">
-          {['All', 'Dresses', 'T-shirts', 'Denim', 'Jackets', 'Coats', 'Shoes'].map((name) => (
+      </section>
+      <section className="retail-products" aria-labelledby="favorites-title">
+        <div className="retail-section-heading">
+          <div>
+            <span className="retail-kicker">CURATED FOR YOUR EVERYDAY</span>
+            <h2 id="favorites-title">Your next favorites</h2>
+            <p>Good style, great finds, and a little something for every mood.</p>
+          </div>
+          <Link to="/shop" className="retail-outline-link">
+            View all products <ArrowUpRight size={15} />
+          </Link>
+        </div>
+        <div className="shoply-categories retail-product-tabs" aria-label="Product categories">
+          {['All', ...departments].map((n) => (
             <button
-              key={name}
-              aria-pressed={selected === name}
-              className={selected === name ? 'selected' : ''}
-              onClick={() => setSelected(name)}
+              key={n}
+              className={selected === n ? 'selected' : ''}
+              aria-pressed={selected === n}
+              onClick={() => setSelected(n)}
             >
-              {name === 'All' ? 'All pieces' : name}
+              {n === 'All' ? 'All styles' : n}
             </button>
           ))}
         </div>
@@ -184,32 +267,32 @@ export function Home() {
           <Empty title="A new edit is on its way." link={categoryHref(selected)} />
         )}
       </section>
-      <section className="shoply-story">
-        <div className="story-photo">
-          <span className="overline">THE SOFTER SIDE OF EVERYDAY</span>
-          <img
-            src="/assets/cream-knit.png"
-            alt="Cream knitwear styled with a black hat"
-            loading="lazy"
-          />
+      <section className="retail-member">
+        <div>
+          <span className="retail-kicker">YOUR STYLE. YOUR SPACE.</span>
+          <h2>Keep your favorites close.</h2>
+          <p>Save the pieces you love and pick up where you left off.</p>
         </div>
-        <div className="story-copy">
-          <p className="overline">THE SHOPLY PERSPECTIVE</p>
-          <h2>
-            Style is personal.
-            <br />
-            <em>Keep it that way.</em>
-          </h2>
-          <p>
-            Not a whole new you. Just the pieces that feel like you. Familiar favorites, unexpected
-            details, and a little room to try something different.
-          </p>
-          <Link to="/journal" className="editorial-link">
-            Read the journal <ArrowUpRight size={18} />
-          </Link>
-          <span className="story-signature">Wear it your way.</span>
-        </div>
+        <Link to="/wishlist" className="btn">
+          Explore your wishlist <Heart size={15} />
+        </Link>
       </section>
+      <div className="retail-benefits">
+        {[
+          [Truck, 'Complimentary shipping', 'On orders of $100 or more'],
+          [ShieldCheck, 'Pay your way', 'Cash on delivery available'],
+          [Heart, 'Save what you love', 'Your own personal wishlist'],
+          [PackageCheck, 'Stay in the loop', 'Track orders from your account'],
+        ].map(([Icon, title, text]) => (
+          <div key={title}>
+            <Icon size={24} strokeWidth={1.4} />
+            <span>
+              <strong>{title}</strong>
+              <small>{text}</small>
+            </span>
+          </div>
+        ))}
+      </div>
     </main>
   );
 }
@@ -389,10 +472,22 @@ export function ProductDetail() {
   const { add, wishlist, user } = useStore();
   const [quantity, setQuantity] = useState(1),
     [busy, setBusy] = useState(false);
-  const { data, loading, error, reload } = useLoad(
-    () => Promise.all([api(`/products/${id}`), api(`/products/${id}/reviews`)]),
-    [id],
-  );
+  const { data, loading, error, errorStatus, reload } = useLoad(async () => {
+    if (!/^[a-f\d]{24}$/i.test(id))
+      throw Object.assign(new Error('Product not found'), { status: 404 });
+    return Promise.all([api('/products/' + id), api('/products/' + id + '/reviews')]);
+  }, [id]);
+  if (errorStatus === 404)
+    return (
+      <main className="page">
+        <Empty
+          heading="h1"
+          title="Product not found."
+          text="This product may have been removed or the link may be incorrect."
+          action="Back to shop"
+        />
+      </main>
+    );
   if (loading)
     return (
       <main className="page">
